@@ -1,0 +1,2374 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>파닉스 스피드 배틀! - 영어 파닉스 경쟁 게임</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka (English Phonics), Noto Sans KR (Korean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --font-kr: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-en: 'Fredoka', 'Noto Sans KR', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: var(--font-kr);
+      background: linear-gradient(135deg, #eef2ff 0%, #e0f2fe 50%, #fef3c7 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #1e293b;
+    }
+
+    .font-en {
+      font-family: var(--font-en);
+    }
+
+    /* Arcade 3D Button Styles */
+    .btn-3d {
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+      position: relative;
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(4px);
+    }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+      box-shadow: 0 5px 0 #1d4ed8, 0 8px 15px rgba(37, 99, 235, 0.25);
+    }
+    .btn-blue:active:not(:disabled) {
+      box-shadow: 0 1px 0 #1d4ed8, 0 3px 6px rgba(37, 99, 235, 0.2);
+    }
+
+    .btn-coral {
+      background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+      box-shadow: 0 5px 0 #be123c, 0 8px 15px rgba(225, 29, 72, 0.25);
+    }
+    .btn-coral:active:not(:disabled) {
+      box-shadow: 0 1px 0 #be123c, 0 3px 6px rgba(225, 29, 72, 0.2);
+    }
+
+    .btn-indigo {
+      background: linear-gradient(180deg, #6366f1 0%, #4f46e5 100%);
+      box-shadow: 0 5px 0 #3730a3, 0 8px 15px rgba(79, 70, 229, 0.25);
+    }
+    .btn-indigo:active:not(:disabled) {
+      box-shadow: 0 1px 0 #3730a3, 0 3px 6px rgba(79, 70, 229, 0.2);
+    }
+
+    .btn-amber {
+      background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+      box-shadow: 0 5px 0 #b45309, 0 8px 15px rgba(217, 119, 6, 0.25);
+    }
+    .btn-amber:active:not(:disabled) {
+      box-shadow: 0 1px 0 #b45309, 0 3px 6px rgba(217, 119, 6, 0.2);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+      box-shadow: 0 5px 0 #047857, 0 8px 15px rgba(5, 150, 105, 0.25);
+    }
+    .btn-emerald:active:not(:disabled) {
+      box-shadow: 0 1px 0 #047857, 0 3px 6px rgba(5, 150, 105, 0.2);
+    }
+
+    @keyframes gradeStamp {
+      0% { transform: scale(2.2) rotate(-12deg); opacity: 0; }
+      65% { transform: scale(0.92) rotate(3deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .animate-grade {
+      animation: gradeStamp 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    .choice-btn {
+      background: #ffffff;
+      border: 3px solid #e2e8f0;
+      box-shadow: 0 5px 0 #cbd5e1;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .choice-btn:hover:not(:disabled) {
+      border-color: #818cf8;
+      background-color: #f8fafc;
+    }
+    .choice-btn:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #cbd5e1;
+    }
+    .choice-btn.p1-btn:hover:not(:disabled) {
+      border-color: #3b82f6;
+      background-color: #eff6ff;
+    }
+    .choice-btn.p2-btn:hover:not(:disabled) {
+      border-color: #f43f5e;
+      background-color: #fff1f2;
+    }
+
+    .choice-correct {
+      background: linear-gradient(180deg, #34d399 0%, #10b981 100%) !important;
+      border-color: #059669 !important;
+      color: #ffffff !important;
+      box-shadow: 0 5px 0 #047857 !important;
+      transform: scale(1.03);
+    }
+    .choice-wrong {
+      background: linear-gradient(180deg, #f87171 0%, #ef4444 100%) !important;
+      border-color: #dc2626 !important;
+      color: #ffffff !important;
+      box-shadow: 0 5px 0 #b91c1c !important;
+    }
+
+    /* Animations */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.75); opacity: 0; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translate(-50%, 0) scale(0.8); opacity: 1; }
+      100% { transform: translate(-50%, -65px) scale(1.2); opacity: 0; }
+    }
+    .floating-score {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      font-weight: 900;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      animation: floatUp 0.85s ease-out forwards;
+    }
+
+    @keyframes feverPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5); }
+      50% { box-shadow: 0 0 25px 6px rgba(245, 158, 11, 0.65); }
+    }
+    .fever-glow {
+      animation: feverPulse 1s infinite;
+      border-color: #f59e0b !important;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(0,0,0,0.05);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.35);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Confetti Canvas for Celebrations -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Top Utility Bar -->
+  <header class="w-full max-w-6xl mx-auto px-4 pt-3 pb-2 flex items-center justify-between gap-2 z-20">
+    <div class="flex items-center gap-2 cursor-pointer" onclick="goHome()">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center text-white text-xl shadow-md">
+        ⚡
+      </div>
+      <div>
+        <h1 class="text-lg sm:text-xl font-black tracking-tight text-indigo-950 leading-none">파닉스 스피드 배틀!</h1>
+        <p class="text-[11px] sm:text-xs font-bold text-indigo-600/80">Phonics Speed Arcade</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <!-- TTS Toggle -->
+      <button id="btn-tts" onclick="toggleTTS()" class="px-3 py-2 rounded-xl bg-white/90 hover:bg-white border-2 border-indigo-100 shadow-sm text-xs sm:text-sm font-bold text-indigo-900 flex items-center gap-1.5 transition" title="정답 시 영어 예시 단어 발음 듣기">
+        <span id="tts-icon">🗣️</span>
+        <span class="hidden sm:inline" id="tts-label">영어 발음 ON</span>
+      </button>
+      <!-- SFX Toggle -->
+      <button id="btn-sfx" onclick="toggleSFX()" class="px-3 py-2 rounded-xl bg-white/90 hover:bg-white border-2 border-indigo-100 shadow-sm text-xs sm:text-sm font-bold text-indigo-900 flex items-center gap-1.5 transition" title="효과음 켜기/끄기">
+        <span id="sfx-icon">🔊</span>
+        <span class="hidden sm:inline" id="sfx-label">효과음 ON</span>
+      </button>
+      <!-- Home Button (visible during game) -->
+      <button id="btn-home" onclick="goHome()" class="hidden px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white shadow-sm text-xs sm:text-sm font-bold flex items-center gap-1 transition">
+        🏠 <span class="hidden sm:inline">처음으로</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-4 pb-6 flex flex-col justify-center">
+
+    <!-- ==================== 1. START SCREEN ==================== -->
+    <section id="screen-start" class="w-full space-y-5 animate-pop">
+
+      <!-- Mode Selection Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- 2P Head-to-Head -->
+        <div class="bg-white/95 rounded-3xl p-5 sm:p-6 shadow-xl border-4 border-indigo-100 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -right-6 -top-6 w-28 h-28 bg-blue-100/70 rounded-full blur-xl pointer-events-none"></div>
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-black">교실 추천! 2인 대결</span>
+              <span class="text-2xl">🔵⚔️🔴</span>
+            </div>
+            <h2 class="text-2xl font-black text-slate-900 mb-1">2인 실시간 배틀</h2>
+            <p class="text-xs sm:text-sm text-slate-600 font-medium mb-4">
+              블루(<kbd class="px-1.5 py-0.5 bg-blue-100 text-blue-800 rounded font-bold text-[11px]">Q W E R</kbd>) vs 레드(<kbd class="px-1.5 py-0.5 bg-rose-100 text-rose-800 rounded font-bold text-[11px]">U I O P</kbd>)<br/>
+              태블릿 터치나 키보드로 스피드 대결!
+            </p>
+
+            <!-- Win Condition Selector -->
+            <div class="mb-4">
+              <label class="block text-xs font-bold text-slate-500 mb-1.5">대결 방식 선택</label>
+              <div class="grid grid-cols-3 gap-1.5" id="win-condition-group">
+                <button type="button" onclick="selectWinCondition('10')" data-cond="10" class="cond-btn py-2 px-1.5 rounded-xl text-xs font-bold border-2 border-indigo-500 bg-indigo-50 text-indigo-700 transition">10문제</button>
+                <button type="button" onclick="selectWinCondition('15')" data-cond="15" class="cond-btn py-2 px-1.5 rounded-xl text-xs font-bold border-2 border-slate-200 bg-white text-slate-600 hover:border-indigo-300 transition">15문제</button>
+                <button type="button" onclick="selectWinCondition('60s')" data-cond="60s" class="cond-btn py-2 px-1.5 rounded-xl text-xs font-bold border-2 border-slate-200 bg-white text-slate-600 hover:border-indigo-300 transition">60초</button>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="startGame('2p')" class="w-full py-3.5 rounded-2xl btn-3d btn-indigo text-white font-black text-base sm:text-lg tracking-wide flex items-center justify-center gap-2">
+            ⚔️ 2인 배틀 시작!
+          </button>
+        </div>
+
+        <!-- 1P Speed Challenge -->
+        <div class="bg-white/95 rounded-3xl p-5 sm:p-6 shadow-xl border-4 border-amber-100 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -right-6 -top-6 w-28 h-28 bg-amber-100/70 rounded-full blur-xl pointer-events-none"></div>
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-black">60초 타임어택</span>
+              <span class="text-2xl">🔥🏆</span>
+            </div>
+            <h2 class="text-2xl font-black text-slate-900 mb-1">1인 스피드 챌린지</h2>
+            <p class="text-xs sm:text-sm text-slate-600 font-medium mb-4">
+              60초 동안 콤보를 쌓아 <strong>S+ 등급</strong>과<br/>
+              <strong>교실 TOP 10 랭킹</strong>에 도전하세요!
+            </p>
+
+            <!-- Mini Leaderboard Preview -->
+            <div class="bg-amber-50/80 rounded-2xl p-3 border border-amber-200/80 mb-4">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-black text-amber-900">🏆 현재 교실 TOP 3</span>
+                <button onclick="openLeaderboardModal()" class="text-xs font-bold text-indigo-600 hover:underline">전체 보기 →</button>
+              </div>
+              <div id="mini-leaderboard" class="text-xs space-y-1 text-slate-700 font-medium">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <button onclick="startGame('1p')" class="w-full py-3.5 rounded-2xl btn-3d btn-amber text-white font-black text-base sm:text-lg tracking-wide flex items-center justify-center gap-2">
+            🚀 1인 챌린지 시작!
+          </button>
+        </div>
+
+        <!-- Stage Clear Adventure Mode -->
+        <div class="bg-white/95 rounded-3xl p-5 sm:p-6 shadow-xl border-4 border-emerald-100 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -right-6 -top-6 w-28 h-28 bg-emerald-100/70 rounded-full blur-xl pointer-events-none"></div>
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black">5단계 클리어 도전!</span>
+              <span class="text-2xl">🗺️👑</span>
+            </div>
+            <h2 class="text-2xl font-black text-slate-900 mb-1">스테이지 어드벤처</h2>
+            <p class="text-xs sm:text-sm text-slate-600 font-medium mb-3">
+              기초 자음부터 최종 보스(묵음·어미)까지<br/>
+              <strong>5개 스테이지</strong>를 모두 정복해 엔딩을 보세요!
+            </p>
+
+            <!-- Stage Roadmap Preview -->
+            <div class="bg-emerald-50/80 rounded-2xl p-3 border border-emerald-200/80 mb-4 space-y-1 text-[11px] font-bold text-emerald-900">
+              <div>🌲 Stage 1: 자음의 숲 · 🌊 Stage 2: 모음의 강</div>
+              <div>🏰 Stage 3: 조합의 성 · 🔮 Stage 4: 매직E·R의 탑</div>
+              <div class="text-rose-700">👑 Stage 5 (BOSS): 묵음과 어미의 신전</div>
+            </div>
+          </div>
+
+          <button onclick="startGame('stage')" class="w-full py-3.5 rounded-2xl btn-3d btn-emerald text-white font-black text-base sm:text-lg tracking-wide flex items-center justify-center gap-2">
+            🗺️ 스테이지 도전!
+          </button>
+        </div>
+      </div>
+
+      <!-- Phonics Category Filter -->
+      <div class="bg-white/95 rounded-3xl p-5 shadow-lg border-2 border-indigo-100">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-slate-800 flex items-center gap-1.5">
+              📚 출제 파닉스 범위 선택
+              <span id="selected-count-badge" class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-xs font-black">53개 선택됨</span>
+            </h3>
+          </div>
+          <!-- Quick Presets -->
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="applyPreset('all')" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">전체 선택</button>
+            <button onclick="applyPreset('none')" class="px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold transition">전체 해제</button>
+            <button onclick="applyPreset('basic')" class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs font-bold transition">기초 (자·모음)</button>
+            <button onclick="applyPreset('combo')" class="px-3 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-xs font-bold transition">조합 (이중자·모음+매직E)</button>
+            <button onclick="applyPreset('advanced')" class="px-3 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold transition">심화 (R모음·묵음·어미)</button>
+          </div>
+        </div>
+
+        <div id="category-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
+          <!-- Checkboxes populated by JS -->
+        </div>
+        <p id="filter-warning" class="hidden mt-2 text-xs font-bold text-rose-600">⚠️ 최소 1개 이상의 파닉스 범위를 선택해 주세요!</p>
+      </div>
+    </section>
+
+    <!-- ==================== 2. COUNTDOWN OVERLAY ==================== -->
+    <div id="countdown-overlay" class="hidden fixed inset-0 bg-indigo-950/70 backdrop-blur-sm z-50 flex items-center justify-center">
+      <div id="countdown-text" class="font-en text-8xl sm:text-9xl font-black text-white drop-shadow-[0_8px_20px_rgba(0,0,0,0.4)] animate-pop">
+        3
+      </div>
+    </div>
+
+    <!-- ==================== 3. 1P GAME SCREEN ==================== -->
+    <section id="screen-1p" class="hidden w-full max-w-2xl mx-auto space-y-4">
+      <!-- Top HUD -->
+      <div class="grid grid-cols-3 gap-3">
+        <div class="bg-white rounded-2xl p-3 shadow-md border-2 border-indigo-100 text-center">
+          <div class="text-xs font-bold text-slate-400">남은 시간</div>
+          <div id="p1-only-timer" class="font-en text-2xl sm:text-3xl font-black text-indigo-600">60</div>
+        </div>
+        <div class="bg-white rounded-2xl p-3 shadow-md border-2 border-amber-100 text-center relative">
+          <div class="text-xs font-bold text-slate-400">점수</div>
+          <div id="p1-only-score" class="font-en text-2xl sm:text-3xl font-black text-amber-600">0</div>
+        </div>
+        <div id="p1-only-combo-box" class="bg-white rounded-2xl p-3 shadow-md border-2 border-rose-100 text-center transition">
+          <div class="text-xs font-bold text-slate-400">콤보</div>
+          <div id="p1-only-combo" class="font-en text-2xl sm:text-3xl font-black text-rose-500">0</div>
+        </div>
+      </div>
+
+      <!-- Time Progress Bar -->
+      <div class="w-full h-3 bg-white/80 rounded-full overflow-hidden shadow-inner border border-indigo-100">
+        <div id="p1-only-timebar" class="h-full bg-gradient-to-r from-indigo-500 via-blue-500 to-cyan-400 transition-all duration-100" style="width: 100%"></div>
+      </div>
+
+      <!-- Phonics Card -->
+      <div id="p1-only-card" class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-4 border-indigo-200 text-center relative overflow-hidden">
+        <span id="p1-only-cat" class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-black mb-2">카테고리</span>
+        <div id="p1-only-symbol" class="font-en text-7xl sm:text-8xl font-bold text-slate-900 tracking-tight my-2">sh</div>
+        <div id="p1-only-feedback" class="h-8 flex items-center justify-center text-base sm:text-lg font-black text-emerald-600">
+          <!-- Shows example word on answer -->
+        </div>
+      </div>
+
+      <!-- 4 Answer Buttons -->
+      <div id="p1-only-choices" class="grid grid-cols-2 gap-3 sm:gap-4">
+        <!-- Populated by JS -->
+      </div>
+      <p class="text-center text-xs font-bold text-slate-500">💡 키보드 숫자키 <kbd class="px-1.5 py-0.5 bg-white rounded border">1</kbd> <kbd class="px-1.5 py-0.5 bg-white rounded border">2</kbd> <kbd class="px-1.5 py-0.5 bg-white rounded border">3</kbd> <kbd class="px-1.5 py-0.5 bg-white rounded border">4</kbd> 로도 빠르게 누를 수 있어요!</p>
+    </section>
+
+    <!-- ==================== 4. 2P BATTLE SCREEN ==================== -->
+    <section id="screen-2p" class="hidden w-full space-y-3 sm:space-y-4">
+      <!-- Top Scoreboard & Round Info -->
+      <div class="grid grid-cols-3 items-center gap-2 sm:gap-4">
+        <!-- Blue Team HUD -->
+        <div class="bg-gradient-to-r from-blue-600 to-blue-500 text-white rounded-2xl p-3 sm:p-4 shadow-lg flex items-center justify-between">
+          <div>
+            <div class="text-xs font-bold text-blue-100">🔵 블루 팀 (P1)</div>
+            <div class="text-xs text-blue-200 font-bold hidden sm:block">키보드: Q W E R</div>
+          </div>
+          <div class="text-right">
+            <div id="p1-score" class="font-en text-2xl sm:text-4xl font-black leading-none">0</div>
+            <div id="p1-wins" class="text-xs font-bold text-blue-100 mt-0.5">0승</div>
+          </div>
+        </div>
+
+        <!-- Center Round / Timer -->
+        <div class="bg-white rounded-2xl p-2.5 sm:p-3 shadow-md border-2 border-indigo-100 text-center">
+          <div id="battle-mode-label" class="text-[11px] sm:text-xs font-black text-indigo-500">10문제 선착순</div>
+          <div id="battle-status" class="font-en text-2xl sm:text-3xl font-black text-slate-800">1 / 10</div>
+        </div>
+
+        <!-- Red Team HUD -->
+        <div class="bg-gradient-to-l from-rose-600 to-rose-500 text-white rounded-2xl p-3 sm:p-4 shadow-lg flex items-center justify-between">
+          <div class="text-left">
+            <div id="p2-score" class="font-en text-2xl sm:text-4xl font-black leading-none">0</div>
+            <div id="p2-wins" class="text-xs font-bold text-rose-100 mt-0.5">0승</div>
+          </div>
+          <div class="text-right">
+            <div class="text-xs font-bold text-rose-100">🔴 레드 팀 (P2)</div>
+            <div class="text-xs text-rose-200 font-bold hidden sm:block">키보드: U I O P</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shared Phonics Card -->
+      <div id="battle-card" class="bg-white rounded-3xl p-4 sm:p-6 shadow-xl border-4 border-indigo-200 text-center relative overflow-hidden max-w-2xl mx-auto w-full">
+        <span id="battle-cat" class="inline-block px-3 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-xs font-black">카테고리</span>
+        <div id="battle-symbol" class="font-en text-6xl sm:text-8xl font-bold text-slate-900 tracking-tight my-1 sm:my-2">er</div>
+        <div id="battle-feedback" class="h-7 flex items-center justify-center text-sm sm:text-lg font-black text-emerald-600">
+          <!-- Round winner & example word -->
+        </div>
+      </div>
+
+      <!-- Split-Screen Player Panels -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- P1 Panel -->
+        <div id="p1-panel" class="relative bg-blue-50/90 rounded-3xl p-4 border-4 border-blue-200 shadow-lg">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="font-black text-blue-800 text-sm sm:text-base">🔵 블루 팀 선택지</span>
+            <span class="text-xs font-bold text-blue-600 bg-blue-100 px-2 py-0.5 rounded-lg">Q · W · E · R</span>
+          </div>
+          <div id="p1-choices" class="grid grid-cols-2 gap-2.5 sm:gap-3">
+            <!-- Populated by JS -->
+          </div>
+          <!-- Lockout Overlay -->
+          <div id="p1-lockout" class="hidden absolute inset-0 bg-slate-900/65 backdrop-blur-[2px] rounded-[20px] flex flex-col items-center justify-center text-white z-10">
+            <div class="text-3xl mb-1">🚫</div>
+            <div class="font-black text-lg">오답! 잠시 대기</div>
+            <div id="p1-lock-timer" class="font-en text-2xl font-black text-amber-300">1.5s</div>
+          </div>
+        </div>
+
+        <!-- P2 Panel -->
+        <div id="p2-panel" class="relative bg-rose-50/90 rounded-3xl p-4 border-4 border-rose-200 shadow-lg">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="font-black text-rose-800 text-sm sm:text-base">🔴 레드 팀 선택지</span>
+            <span class="text-xs font-bold text-rose-600 bg-rose-100 px-2 py-0.5 rounded-lg">U · I · O · P</span>
+          </div>
+          <div id="p2-choices" class="grid grid-cols-2 gap-2.5 sm:gap-3">
+            <!-- Populated by JS -->
+          </div>
+          <!-- Lockout Overlay -->
+          <div id="p2-lockout" class="hidden absolute inset-0 bg-slate-900/65 backdrop-blur-[2px] rounded-[20px] flex flex-col items-center justify-center text-white z-10">
+            <div class="text-3xl mb-1">🚫</div>
+            <div class="font-black text-lg">오답! 잠시 대기</div>
+            <div id="p2-lock-timer" class="font-en text-2xl font-black text-amber-300">1.5s</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4.5. STAGE ADVENTURE SCREEN ==================== -->
+    <section id="screen-stage" class="hidden w-full max-w-2xl mx-auto space-y-3 sm:space-y-4">
+      <!-- Stage Progress Map -->
+      <div id="stage-map" class="bg-white/95 rounded-2xl p-2.5 sm:p-3 shadow-md border-2 border-emerald-200 flex items-center justify-between gap-1">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Top HUD -->
+      <div class="grid grid-cols-4 gap-2 sm:gap-3">
+        <div class="bg-white rounded-2xl p-2.5 shadow-md border-2 border-emerald-100 text-center">
+          <div class="text-[11px] font-bold text-slate-400">남은 시간</div>
+          <div id="stage-timer" class="font-en text-xl sm:text-2xl font-black text-emerald-600">55</div>
+        </div>
+        <div class="bg-white rounded-2xl p-2.5 shadow-md border-2 border-amber-100 text-center">
+          <div class="text-[11px] font-bold text-slate-400">누적 점수</div>
+          <div id="stage-score" class="font-en text-xl sm:text-2xl font-black text-amber-600">0</div>
+        </div>
+        <div class="bg-white rounded-2xl p-2.5 shadow-md border-2 border-indigo-100 text-center">
+          <div class="text-[11px] font-bold text-slate-400">클리어 목표</div>
+          <div id="stage-progress-text" class="font-en text-xl sm:text-2xl font-black text-indigo-600">0 / 10</div>
+        </div>
+        <div class="bg-white rounded-2xl p-2.5 shadow-md border-2 border-rose-100 text-center">
+          <div class="text-[11px] font-bold text-slate-400">생명</div>
+          <div id="stage-hearts" class="text-lg sm:text-xl leading-tight mt-0.5">❤️❤️❤️</div>
+        </div>
+      </div>
+
+      <!-- Stage Time Bar -->
+      <div class="w-full h-3 bg-white/80 rounded-full overflow-hidden shadow-inner border border-emerald-100">
+        <div id="stage-timebar" class="h-full bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-400 transition-all duration-100" style="width: 100%"></div>
+      </div>
+
+      <!-- Stage Phonics Card -->
+      <div id="stage-card" class="bg-white rounded-3xl p-5 sm:p-7 shadow-xl border-4 border-emerald-200 text-center relative overflow-hidden">
+        <div class="flex items-center justify-center gap-2 mb-2">
+          <span id="stage-badge" class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black">STAGE 1 · 자음의 숲</span>
+          <span id="stage-combo-badge" class="hidden px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 text-xs font-black">⚡ 3x</span>
+        </div>
+        <div id="stage-symbol" class="font-en text-7xl sm:text-8xl font-bold text-slate-900 tracking-tight my-2">b</div>
+        <div id="stage-feedback" class="h-8 flex items-center justify-center text-sm sm:text-lg font-black text-emerald-600">
+          <!-- Shows example word on answer -->
+        </div>
+      </div>
+
+      <!-- 4 Answer Buttons -->
+      <div id="stage-choices" class="grid grid-cols-2 gap-3 sm:gap-4">
+        <!-- Populated by JS -->
+      </div>
+      <p class="text-center text-xs font-bold text-slate-500">💡 키보드 <kbd class="px-1.5 py-0.5 bg-white rounded border">1</kbd> <kbd class="px-1.5 py-0.5 bg-white rounded border">2</kbd> <kbd class="px-1.5 py-0.5 bg-white rounded border">3</kbd> <kbd class="px-1.5 py-0.5 bg-white rounded border">4</kbd> 로도 선택할 수 있어요!</p>
+    </section>
+
+    <!-- ==================== STAGE CLEAR INTERMISSION OVERLAY ==================== -->
+    <div id="stage-clear-overlay" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-4 border-emerald-300 text-center animate-pop">
+        <div id="stage-clear-icon" class="text-6xl mb-2">🎉</div>
+        <div id="stage-clear-subtitle" class="text-xs font-black text-emerald-600 uppercase tracking-wider mb-1">STAGE 1 CLEAR!</div>
+        <h3 id="stage-clear-title" class="text-2xl sm:text-3xl font-black text-slate-900 mb-3">자음의 숲 정복 완료!</h3>
+
+        <div class="bg-emerald-50 rounded-2xl p-4 border-2 border-emerald-200 mb-5 space-y-1.5 text-sm font-bold text-slate-700">
+          <div class="flex justify-between">
+            <span>스테이지 클리어 보너스</span>
+            <span class="font-en font-black text-emerald-600" id="stage-bonus-clear">+300점</span>
+          </div>
+          <div class="flex justify-between">
+            <span>남은 시간 스피드 보너스</span>
+            <span class="font-en font-black text-indigo-600" id="stage-bonus-time">+120점</span>
+          </div>
+          <div class="flex justify-between pt-1.5 border-t border-emerald-200 text-base">
+            <span class="font-black text-slate-900">현재 누적 점수</span>
+            <span class="font-en font-black text-amber-600" id="stage-bonus-total">1,250점</span>
+          </div>
+        </div>
+
+        <p id="stage-next-preview" class="text-xs sm:text-sm font-bold text-slate-600 mb-4"></p>
+
+        <button onclick="nextStage()" class="w-full py-4 rounded-2xl btn-3d btn-emerald text-white font-black text-lg flex items-center justify-center gap-2">
+          ➡️ 다음 스테이지로 출발!
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== 5. RESULT SCREEN ==================== -->
+    <section id="screen-result" class="hidden w-full max-w-3xl mx-auto space-y-5 animate-pop">
+      <div class="bg-white/95 rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-indigo-200 text-center">
+        <div id="result-trophy" class="text-6xl mb-2">🏆</div>
+        <h2 id="result-title" class="text-3xl sm:text-4xl font-black text-slate-900 mb-2">게임 종료!</h2>
+        <p id="result-subtitle" class="text-base font-bold text-slate-600 mb-5"></p>
+
+        <!-- Final Score Grade Badge -->
+        <div id="result-grade-box" class="hidden mb-6 flex flex-col items-center justify-center">
+          <div id="grade-card" class="inline-flex items-center gap-4 px-6 py-4 rounded-3xl border-4 shadow-lg animate-grade">
+            <div id="grade-letter" class="font-en text-5xl sm:text-6xl font-black leading-none">S+</div>
+            <div class="text-left">
+              <div id="grade-label" class="text-xs font-black uppercase tracking-wider opacity-80">최종 등급</div>
+              <div id="grade-title" class="text-xl sm:text-2xl font-black">파닉스 마스터!</div>
+              <div id="grade-desc" class="text-xs font-bold opacity-85">완벽한 실력이에요!</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Score Summary -->
+        <div id="result-stats" class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- 1P / Stage Nickname Save Form -->
+        <div id="save-score-box" class="hidden bg-amber-50 rounded-2xl p-4 border-2 border-amber-200 mb-6 max-w-md mx-auto">
+          <p class="text-sm font-black text-amber-900 mb-2">🏆 교실 랭킹 보드에 기록 남기기</p>
+          <div class="flex gap-2">
+            <input id="player-name-input" type="text" maxlength="12" placeholder="이름 또는 닉네임 입력" class="flex-1 px-3 py-2.5 rounded-xl border-2 border-amber-300 focus:border-amber-500 focus:outline-none font-bold text-sm" />
+            <button onclick="savePlayerScore()" class="px-5 py-2.5 rounded-xl btn-3d btn-amber text-white font-black text-sm whitespace-nowrap">저장</button>
+          </div>
+          <p id="save-score-msg" class="hidden text-xs font-bold text-emerald-600 mt-2">✅ 랭킹에 저장되었습니다!</p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap justify-center gap-3">
+          <button id="btn-retry-stage" onclick="retryCurrentStage()" class="hidden px-6 py-3.5 rounded-2xl btn-3d btn-emerald text-white font-black text-base flex items-center gap-2">
+            🔁 이 스테이지 재도전
+          </button>
+          <button id="btn-restart-mode" onclick="restartSameMode()" class="px-6 py-3.5 rounded-2xl btn-3d btn-indigo text-white font-black text-base flex items-center gap-2">
+            🔄 다시 도전하기
+          </button>
+          <button onclick="openLeaderboardModal()" class="px-6 py-3.5 rounded-2xl btn-3d btn-amber text-white font-black text-base flex items-center gap-2">
+            🏆 랭킹 보드
+          </button>
+          <button onclick="goHome()" class="px-6 py-3.5 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-black text-base transition">
+            🏠 메뉴로 돌아가기
+          </button>
+        </div>
+      </div>
+
+      <!-- Missed Phonics Review (오답 노트) -->
+      <div id="missed-section" class="hidden bg-white/95 rounded-3xl p-5 sm:p-6 shadow-xl border-2 border-rose-200">
+        <h3 class="text-lg font-black text-rose-700 mb-3 flex items-center gap-2">
+          📝 오답 노트 (다시 한번 소리 내어 읽어보아요!)
+        </h3>
+        <div id="missed-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== LEADERBOARD MODAL ==================== -->
+  <div id="modal-leaderboard" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-4 border-amber-200 animate-pop relative">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-black text-slate-900 flex items-center gap-2">🏆 교실 TOP 10 랭킹</h3>
+        <button onclick="closeLeaderboardModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-black text-slate-600 flex items-center justify-center">✕</button>
+      </div>
+
+      <div id="full-leaderboard-list" class="space-y-2 max-h-80 overflow-y-auto pr-1 mb-5">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+        <button id="btn-reset-lb" onclick="showResetConfirm()" class="text-xs font-bold text-rose-500 hover:text-rose-700 underline">랭킹 초기화 (선생님용)</button>
+        <div id="reset-confirm-box" class="hidden flex items-center gap-2">
+          <span class="text-xs font-bold text-rose-600">정말 삭제할까요?</span>
+          <button onclick="confirmResetLeaderboard()" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold">삭제</button>
+          <button onclick="hideResetConfirm()" class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold">취소</button>
+        </div>
+        <button onclick="closeLeaderboardModal()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. PHONICS DATASET (8 Categories, 53 Items)
+       ========================================================================= */
+    const CATEGORIES = [
+      { id: 'basic_cons', label: '1. 기본 자음', color: 'sky', group: 'basic' },
+      { id: 'basic_vowel', label: '2. 기본 모음', color: 'blue', group: 'basic' },
+      { id: 'cons_combo', label: '3. 자음 조합', color: 'emerald', group: 'combo' },
+      { id: 'diphthong', label: '4. 모음 조합', color: 'teal', group: 'combo' },
+      { id: 'bossy_r', label: '5. R-통제 모음', color: 'amber', group: 'advanced' },
+      { id: 'special_cons', label: '6. 특수 자음·묵음', color: 'rose', group: 'advanced' },
+      { id: 'magic_e', label: '7. 매직 E', color: 'purple', group: 'combo' },
+      { id: 'endings', label: '8. 자주 쓰이는 어미', color: 'pink', group: 'advanced' }
+    ];
+
+    const PHONICS_DATA = [
+      // 1. 기본 자음 (19개: 기본 자음 + 다중 발음 c, g, x 통합)
+      { symbol: 'b', sound: 'ㅂ', example: 'bag', speak: 'bag', cat: 'basic_cons' },
+      { symbol: 'd', sound: 'ㄷ', example: 'dog', speak: 'dog', cat: 'basic_cons' },
+      { symbol: 'f', sound: 'ㅍ(입술)', example: 'fish', speak: 'fish', cat: 'basic_cons' },
+      { symbol: 'h', sound: 'ㅎ', example: 'hat', speak: 'hat', cat: 'basic_cons' },
+      { symbol: 'j', sound: 'ㅈ', example: 'jam', speak: 'jam', cat: 'basic_cons' },
+      { symbol: 'k', sound: 'ㅋ', example: 'kid', speak: 'kid', cat: 'basic_cons' },
+      { symbol: 'l', sound: '(을)ㄹ', example: 'leg', speak: 'leg', cat: 'basic_cons' },
+      { symbol: 'm', sound: 'ㅁ', example: 'map', speak: 'map', cat: 'basic_cons' },
+      { symbol: 'n', sound: 'ㄴ', example: 'net', speak: 'net', cat: 'basic_cons' },
+      { symbol: 'p', sound: 'ㅍ', example: 'pig', speak: 'pig', cat: 'basic_cons' },
+      { symbol: 'q', sound: 'ㅋ(쿠)', example: 'queen', speak: 'queen', cat: 'basic_cons' },
+      { symbol: 'r', sound: '(우)ㄹ', example: 'red', speak: 'red', cat: 'basic_cons' },
+      { symbol: 's', sound: 'ㅅ', example: 'sun', speak: 'sun', cat: 'basic_cons' },
+      { symbol: 't', sound: 'ㅌ', example: 'top', speak: 'top', cat: 'basic_cons' },
+      { symbol: 'v', sound: 'ㅂ(입술)', example: 'van', speak: 'van', cat: 'basic_cons' },
+      { symbol: 'z', sound: 'ㅈ(울림)', example: 'zoo', speak: 'zoo', cat: 'basic_cons' },
+      { symbol: 'c', sound: 'ㅋ, ㅆ', example: 'cat / city', speak: 'cat', cat: 'basic_cons' },
+      { symbol: 'g', sound: 'ㄱ, ㅈ', example: 'go / giraffe', speak: 'giraffe', cat: 'basic_cons' },
+      { symbol: 'x', sound: 'ㅋㅅ', example: 'box, fox', speak: 'box', cat: 'basic_cons' },
+
+      // 2. 기본 모음 (7개)
+      { symbol: 'a', sound: 'ㅐ, (ㅏ)', example: 'cat / father', speak: 'cat', cat: 'basic_vowel' },
+      { symbol: 'e', sound: 'ㅔ, (ㅣ)', example: 'bed / me', speak: 'bed', cat: 'basic_vowel' },
+      { symbol: 'i', sound: 'ㅣ', example: 'pig', speak: 'pig', cat: 'basic_vowel' },
+      { symbol: 'o', sound: 'ㅏ(ㅗ)', example: 'hot', speak: 'hot', cat: 'basic_vowel' },
+      { symbol: 'u', sound: 'ㅓ', example: 'cup', speak: 'cup', cat: 'basic_vowel' },
+      { symbol: 'w', sound: 'ㅜ(우)', example: 'web', speak: 'web', cat: 'basic_vowel' },
+      { symbol: 'y', sound: 'ㅣ(이)', example: 'happy', speak: 'happy', cat: 'basic_vowel' },
+
+      // 3. 자음 조합 (5개)
+      { symbol: 'ch', sound: '취(ㅊ)', example: 'chair', speak: 'chair', cat: 'cons_combo' },
+      { symbol: 'sh', sound: '쉬(ㅅ)', example: 'ship', speak: 'ship', cat: 'cons_combo' },
+      { symbol: 'th', sound: 'ㅆ, ㄷ', example: 'think / this', speak: 'think', cat: 'cons_combo' },
+      { symbol: 'wh', sound: '우, 후', example: 'whale / who', speak: 'whale', cat: 'cons_combo' },
+      { symbol: 'ng', sound: 'ㅇ(받침)', example: 'sing', speak: 'sing', cat: 'cons_combo' },
+
+      // 4. 모음 조합 (6개)
+      { symbol: 'oo, ui, ue', sound: 'ㅜ', example: 'moon, fruit, blue', speak: 'moon', cat: 'diphthong' },
+      { symbol: 'ee, ey', sound: 'ㅣ(길게)', example: 'tree, key', speak: 'tree', cat: 'diphthong' },
+      { symbol: 'ea', sound: 'ㅣ, ㅔ', example: 'tea / bread', speak: 'tea', cat: 'diphthong' },
+      { symbol: 'aw', sound: 'ㅓ(오)', example: 'saw, draw', speak: 'saw', cat: 'diphthong' },
+      { symbol: 'oa', sound: '오(ㅗ)', example: 'boat', speak: 'boat', cat: 'diphthong' },
+      { symbol: 'oi, oy', sound: '오이', example: 'coin, boy', speak: 'coin', cat: 'diphthong' },
+
+      // 5. R-통제 모음 (5개)
+      { symbol: 'ar', sound: '아ㄹ', example: 'car, star', speak: 'car', cat: 'bossy_r' },
+      { symbol: 'or', sound: '오ㄹ', example: 'fork, corn', speak: 'fork', cat: 'bossy_r' },
+      { symbol: 'er', sound: '어ㄹ', example: 'teacher, water', speak: 'teacher', cat: 'bossy_r' },
+      { symbol: 'ir', sound: '어ㄹ', example: 'bird, girl', speak: 'bird', cat: 'bossy_r' },
+      { symbol: 'ur', sound: '어ㄹ', example: 'nurse, turtle', speak: 'nurse', cat: 'bossy_r' },
+
+      // 6. 특수 자음·묵음 (4개)
+      { symbol: 'gh', sound: '묵음 / ㅍ', example: 'high / laugh', speak: 'laugh', cat: 'special_cons' },
+      { symbol: 'ph', sound: 'ㅍ(f)', example: 'phone, photo', speak: 'phone', cat: 'special_cons' },
+      { symbol: 'kn', sound: 'ㄴ', example: 'knee, knife', speak: 'knife', cat: 'special_cons' },
+      { symbol: 'wr', sound: 'ㄹ(r)', example: 'write, wrong', speak: 'write', cat: 'special_cons' },
+
+      // 7. 매직 E (4개)
+      { symbol: 'a_e', sound: '에이', example: 'cake, cape', speak: 'cake', cat: 'magic_e' },
+      { symbol: 'i_e', sound: '아이', example: 'kite, bike', speak: 'kite', cat: 'magic_e' },
+      { symbol: 'o_e', sound: '오우', example: 'hope, nose', speak: 'hope', cat: 'magic_e' },
+      { symbol: 'u_e', sound: '유 / ㅜ', example: 'cube, cute', speak: 'cube', cat: 'magic_e' },
+
+      // 8. 자주 쓰이는 어미 (3개)
+      { symbol: '-tion', sound: '션', example: 'station, action', speak: 'station', cat: 'endings' },
+      { symbol: '-sion', sound: '션 / 전', example: 'television', speak: 'television', cat: 'endings' },
+      { symbol: '-ture', sound: '처', example: 'picture, nature', speak: 'picture', cat: 'endings' }
+    ];
+
+    /* =========================================================================
+       2. STAGE CONFIGURATION & GRADING SYSTEM
+       ========================================================================= */
+    const STAGE_CONFIG = [
+      {
+        stage: 1,
+        icon: '🌲',
+        name: '자음의 숲',
+        desc: '기본 자음 소리를 마스터하세요!',
+        cats: ['basic_cons'],
+        target: 10,
+        timeLimit: 55,
+        clearBonus: 300
+      },
+      {
+        stage: 2,
+        icon: '🌊',
+        name: '모음의 강',
+        desc: '기본 모음과 반모음 소리를 건너세요!',
+        cats: ['basic_vowel'],
+        target: 10,
+        timeLimit: 55,
+        clearBonus: 400
+      },
+      {
+        stage: 3,
+        icon: '🏰',
+        name: '조합의 성',
+        desc: '자음 조합과 이중모음을 돌파하세요!',
+        cats: ['cons_combo', 'diphthong'],
+        target: 12,
+        timeLimit: 65,
+        clearBonus: 500
+      },
+      {
+        stage: 4,
+        icon: '🔮',
+        name: '매직E·R의 탑',
+        desc: '매직 E와 Bossy R의 마법을 풀어보세요!',
+        cats: ['magic_e', 'bossy_r'],
+        target: 12,
+        timeLimit: 65,
+        clearBonus: 600
+      },
+      {
+        stage: 5,
+        icon: '👑',
+        name: '묵음과 어미의 신전 (BOSS)',
+        desc: '최종 보스전! 묵음, 어미와 전 범위 파닉스 총출동!',
+        cats: ['special_cons', 'endings', 'bossy_r', 'diphthong', 'cons_combo'],
+        target: 14,
+        timeLimit: 75,
+        clearBonus: 1000
+      }
+    ];
+
+    /**
+     * Returns grade badge metadata based on final score and game mode.
+     */
+    function getScoreGrade(score, mode) {
+      const thresholds = mode === 'stage'
+        ? [16000, 12000, 8000, 4500]
+        : (mode === '2p' ? [1400, 1000, 700, 400] : [5500, 3800, 2200, 1100]);
+
+      if (score >= thresholds[0]) {
+        return {
+          letter: 'S+',
+          title: '파닉스 전설!',
+          desc: '눈부신 스피드와 완벽한 정확도예요!',
+          cardClass: 'bg-gradient-to-br from-amber-100 via-yellow-50 to-orange-100 border-amber-400 text-amber-900',
+          badgeClass: 'bg-amber-400 text-amber-950'
+        };
+      }
+      if (score >= thresholds[1]) {
+        return {
+          letter: 'S',
+          title: '파닉스 마스터!',
+          desc: '영어 소리를 척척 읽어내는 고수예요!',
+          cardClass: 'bg-gradient-to-br from-indigo-100 via-purple-50 to-fuchsia-100 border-indigo-400 text-indigo-900',
+          badgeClass: 'bg-indigo-500 text-white'
+        };
+      }
+      if (score >= thresholds[2]) {
+        return {
+          letter: 'A',
+          title: '파닉스 에이스!',
+          desc: '아주 훌륭해요! 조금만 더 빠르게 도전해봐요!',
+          cardClass: 'bg-gradient-to-br from-emerald-100 via-teal-50 to-cyan-100 border-emerald-400 text-emerald-900',
+          badgeClass: 'bg-emerald-500 text-white'
+        };
+      }
+      if (score >= thresholds[3]) {
+        return {
+          letter: 'B',
+          title: '파닉스 탐험가!',
+          desc: '멋지게 성장하고 있어요! 한 번 더 도전!',
+          cardClass: 'bg-gradient-to-br from-sky-100 via-blue-50 to-indigo-50 border-sky-400 text-sky-900',
+          badgeClass: 'bg-sky-500 text-white'
+        };
+      }
+      return {
+        letter: 'C',
+        title: '파닉스 새싹!',
+        desc: '오답 노트를 보며 소리 내어 연습해 봐요!',
+        cardClass: 'bg-gradient-to-br from-rose-50 via-orange-50 to-slate-100 border-rose-300 text-rose-900',
+        badgeClass: 'bg-rose-400 text-white'
+      };
+    }
+
+    /* =========================================================================
+       3. AUDIO ENGINE (Web Audio API SFX + Web Speech API TTS)
+       ========================================================================= */
+    let audioCtx = null;
+    let sfxEnabled = true;
+    let ttsEnabled = true;
+
+    function getAudioCtx() {
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      } catch (e) {
+        // AudioContext unavailable
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type = 'sine', volume = 0.14, delay = 0) {
+      if (!sfxEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(volume, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      } catch (e) {
+        // Ignore audio errors
+      }
+    }
+
+    function playSound(kind) {
+      if (!sfxEnabled) return;
+      switch (kind) {
+        case 'tick':
+          playTone(660, 0.09, 'triangle', 0.12);
+          break;
+        case 'go':
+          playTone(880, 0.12, 'triangle', 0.16, 0);
+          playTone(1174, 0.25, 'triangle', 0.18, 0.09);
+          break;
+        case 'correct':
+          playTone(587.33, 0.1, 'sine', 0.16, 0);
+          playTone(880, 0.18, 'sine', 0.18, 0.07);
+          break;
+        case 'fever':
+          playTone(587.33, 0.09, 'triangle', 0.16, 0);
+          playTone(783.99, 0.09, 'triangle', 0.16, 0.06);
+          playTone(1174.66, 0.22, 'triangle', 0.18, 0.12);
+          break;
+        case 'wrong':
+          playTone(220, 0.14, 'sawtooth', 0.12, 0);
+          playTone(170, 0.22, 'sawtooth', 0.12, 0.1);
+          break;
+        case 'stageClear':
+          playTone(523.25, 0.12, 'triangle', 0.16, 0);
+          playTone(659.25, 0.12, 'triangle', 0.16, 0.1);
+          playTone(783.99, 0.12, 'triangle', 0.16, 0.2);
+          playTone(1046.5, 0.35, 'triangle', 0.2, 0.3);
+          break;
+        case 'fanfare':
+          playTone(523.25, 0.13, 'triangle', 0.17, 0);
+          playTone(659.25, 0.13, 'triangle', 0.17, 0.1);
+          playTone(783.99, 0.13, 'triangle', 0.17, 0.2);
+          playTone(1046.5, 0.18, 'triangle', 0.2, 0.3);
+          playTone(1318.5, 0.42, 'triangle', 0.22, 0.45);
+          break;
+        case 'fail':
+          playTone(392, 0.16, 'sawtooth', 0.11, 0);
+          playTone(349.23, 0.16, 'sawtooth', 0.11, 0.15);
+          playTone(293.66, 0.32, 'sawtooth', 0.12, 0.3);
+          break;
+      }
+    }
+
+    function speakWord(word) {
+      if (!ttsEnabled || !word) return;
+      try {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(word);
+        utter.lang = 'en-US';
+        utter.rate = 0.92;
+        utter.pitch = 1.05;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        // Ignore TTS restrictions
+      }
+    }
+
+    function toggleSFX() {
+      sfxEnabled = !sfxEnabled;
+      document.getElementById('sfx-icon').textContent = sfxEnabled ? '🔊' : '🔇';
+      document.getElementById('sfx-label').textContent = sfxEnabled ? '효과음 ON' : '효과음 OFF';
+      if (sfxEnabled) playSound('tick');
+    }
+
+    function toggleTTS() {
+      ttsEnabled = !ttsEnabled;
+      document.getElementById('tts-icon').textContent = ttsEnabled ? '🗣️' : '🔕';
+      document.getElementById('tts-label').textContent = ttsEnabled ? '영어 발음 ON' : '영어 발음 OFF';
+      if (ttsEnabled) speakWord('ready');
+    }
+
+    /* =========================================================================
+       4. GLOBAL GAME STATE
+       ========================================================================= */
+    const LEADERBOARD_KEY = 'phonics_speed_battle_lb_v2';
+
+    const state = {
+      screen: 'start',          // 'start' | '1p' | '2p' | 'stage' | 'result'
+      mode: '2p',               // '1p' | '2p' | 'stage'
+      selectedCats: new Set(CATEGORIES.map(c => c.id)),
+      winCondition: '10',       // '10' | '15' | '60s'
+      pool: [],
+      missedMap: new Map(),     // symbol -> item
+
+      // Shared timers
+      countdownTimer: null,
+      nextQTimer: null,
+      mainTimer: null,
+
+      // Current question
+      currentItem: null,
+      currentChoices: [],       // array of 4 sound strings
+      correctIndex: 0,
+      questionStartTime: 0,
+      questionLocked: false,
+
+      // 1P State
+      p1Only: {
+        timeLeft: 60,
+        score: 0,
+        combo: 0,
+        maxCombo: 0,
+        correctCount: 0,
+        totalCount: 0
+      },
+
+      // 2P State
+      p2Battle: {
+        round: 1,
+        maxRounds: 10,
+        timeLeft: 60,
+        p1Score: 0,
+        p2Score: 0,
+        p1Wins: 0,
+        p2Wins: 0,
+        p1LockedUntil: 0,
+        p2LockedUntil: 0,
+        p1LockInterval: null,
+        p2LockInterval: null
+      },
+
+      // Stage Adventure State
+      stage: {
+        index: 0,               // 0..4
+        score: 0,
+        stageStartScore: 0,
+        combo: 0,
+        maxCombo: 0,
+        correctInStage: 0,
+        totalCorrect: 0,
+        totalAttempts: 0,
+        hearts: 3,
+        timeLeft: 55,
+        clearedAll: false
+      },
+
+      // Result metadata
+      lastFinalScore: 0,
+      lastGradeLetter: 'C',
+      scoreSaved: false
+    };
+
+    /* =========================================================================
+       5. INITIALIZATION & CATEGORY FILTER UI
+       ========================================================================= */
+    function init() {
+      renderCategoryGrid();
+      updateSelectedCount();
+      renderMiniLeaderboard();
+      initConfettiCanvas();
+      window.addEventListener('keydown', handleKeyDown);
+    }
+
+    function getCategoryLabel(catId) {
+      const found = CATEGORIES.find(c => c.id === catId);
+      return found ? found.label : '';
+    }
+
+    function renderCategoryGrid() {
+      const grid = document.getElementById('category-grid');
+      grid.innerHTML = '';
+
+      CATEGORIES.forEach(cat => {
+        const count = PHONICS_DATA.filter(item => item.cat === cat.id).length;
+        const checked = state.selectedCats.has(cat.id);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => toggleCategory(cat.id);
+        btn.className = checked
+          ? 'p-2.5 rounded-2xl border-2 border-indigo-500 bg-indigo-50/90 text-left flex items-center justify-between gap-2 transition shadow-sm'
+          : 'p-2.5 rounded-2xl border-2 border-slate-200 bg-white text-left flex items-center justify-between gap-2 transition hover:border-indigo-300';
+
+        btn.innerHTML = `
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-5 h-5 rounded-md flex items-center justify-center text-xs font-black shrink-0 ${checked ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-400'}">
+              ${checked ? '✓' : ''}
+            </span>
+            <span class="text-xs sm:text-sm font-bold truncate ${checked ? 'text-indigo-950' : 'text-slate-600'}">${cat.label}</span>
+          </div>
+          <span class="text-[11px] font-black px-1.5 py-0.5 rounded-md shrink-0 ${checked ? 'bg-indigo-200/70 text-indigo-800' : 'bg-slate-100 text-slate-500'}">${count}</span>
+        `;
+        grid.appendChild(btn);
+      });
+    }
+
+    function toggleCategory(catId) {
+      if (state.selectedCats.has(catId)) {
+        state.selectedCats.delete(catId);
+      } else {
+        state.selectedCats.add(catId);
+      }
+      document.getElementById('filter-warning').classList.add('hidden');
+      renderCategoryGrid();
+      updateSelectedCount();
+      playSound('tick');
+    }
+
+    function applyPreset(preset) {
+      state.selectedCats.clear();
+      if (preset === 'all') {
+        CATEGORIES.forEach(c => state.selectedCats.add(c.id));
+      } else if (preset === 'basic') {
+        CATEGORIES.filter(c => c.group === 'basic').forEach(c => state.selectedCats.add(c.id));
+      } else if (preset === 'combo') {
+        CATEGORIES.filter(c => c.group === 'combo').forEach(c => state.selectedCats.add(c.id));
+      } else if (preset === 'advanced') {
+        CATEGORIES.filter(c => c.group === 'advanced').forEach(c => state.selectedCats.add(c.id));
+      }
+      document.getElementById('filter-warning').classList.add('hidden');
+      renderCategoryGrid();
+      updateSelectedCount();
+      playSound('tick');
+    }
+
+    function updateSelectedCount() {
+      const count = PHONICS_DATA.filter(i => state.selectedCats.has(i.cat)).length;
+      const badge = document.getElementById('selected-count-badge');
+      badge.textContent = `${count}개 선택됨`;
+      badge.className = count > 0
+        ? 'px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-xs font-black'
+        : 'px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-black';
+    }
+
+    function selectWinCondition(cond) {
+      state.winCondition = cond;
+      document.querySelectorAll('.cond-btn').forEach(btn => {
+        const active = btn.dataset.cond === cond;
+        btn.className = active
+          ? 'cond-btn py-2 px-1.5 rounded-xl text-xs font-bold border-2 border-indigo-500 bg-indigo-50 text-indigo-700 transition'
+          : 'cond-btn py-2 px-1.5 rounded-xl text-xs font-bold border-2 border-slate-200 bg-white text-slate-600 hover:border-indigo-300 transition';
+      });
+      playSound('tick');
+    }
+
+    /* =========================================================================
+       6. NAVIGATION & TIMER CLEANUP
+       ========================================================================= */
+    function clearAllTimers() {
+      if (state.countdownTimer) {
+        clearInterval(state.countdownTimer);
+        state.countdownTimer = null;
+      }
+      if (state.nextQTimer) {
+        clearTimeout(state.nextQTimer);
+        state.nextQTimer = null;
+      }
+      if (state.mainTimer) {
+        clearInterval(state.mainTimer);
+        state.mainTimer = null;
+      }
+      if (state.p2Battle.p1LockInterval) {
+        clearInterval(state.p2Battle.p1LockInterval);
+        state.p2Battle.p1LockInterval = null;
+      }
+      if (state.p2Battle.p2LockInterval) {
+        clearInterval(state.p2Battle.p2LockInterval);
+        state.p2Battle.p2LockInterval = null;
+      }
+      document.getElementById('countdown-overlay').classList.add('hidden');
+      document.getElementById('stage-clear-overlay').classList.add('hidden');
+    }
+
+    function showScreen(screenId) {
+      ['screen-start', 'screen-1p', 'screen-2p', 'screen-stage', 'screen-result'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(screenId).classList.remove('hidden');
+
+      const homeBtn = document.getElementById('btn-home');
+      if (screenId === 'screen-start') {
+        homeBtn.classList.add('hidden');
+      } else {
+        homeBtn.classList.remove('hidden');
+      }
+      state.screen = screenId.replace('screen-', '');
+    }
+
+    function goHome() {
+      clearAllTimers();
+      stopConfetti();
+      try {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      } catch (e) {}
+      renderMiniLeaderboard();
+      showScreen('screen-start');
+    }
+
+    /* =========================================================================
+       7. QUESTION GENERATION (Guaranteed Unique Distractors)
+       ========================================================================= */
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function pickQuestion(pool, lastSymbol) {
+      let candidates = pool;
+      if (pool.length > 1 && lastSymbol) {
+        candidates = pool.filter(item => item.symbol !== lastSymbol);
+      }
+      const item = candidates[Math.floor(Math.random() * candidates.length)];
+
+      // Build 3 unique distractor sounds: prefer same pool first, then fallback to full PHONICS_DATA
+      const usedSounds = new Set([item.sound]);
+      const distractors = [];
+
+      const poolCandidates = shuffle(pool);
+      for (const p of poolCandidates) {
+        if (distractors.length >= 3) break;
+        if (!usedSounds.has(p.sound)) {
+          usedSounds.add(p.sound);
+          distractors.push(p.sound);
+        }
+      }
+
+      if (distractors.length < 3) {
+        const globalCandidates = shuffle(PHONICS_DATA);
+        for (const g of globalCandidates) {
+          if (distractors.length >= 3) break;
+          if (!usedSounds.has(g.sound)) {
+            usedSounds.add(g.sound);
+            distractors.push(g.sound);
+          }
+        }
+      }
+
+      const choices = shuffle([item.sound, ...distractors]);
+      const correctIndex = choices.indexOf(item.sound);
+      return { item, choices, correctIndex };
+    }
+
+    function recordMissed(item) {
+      if (item && !state.missedMap.has(item.symbol)) {
+        state.missedMap.set(item.symbol, item);
+      }
+    }
+
+    function spawnFloatingScore(text, x, y, colorClass = 'text-amber-500') {
+      const el = document.createElement('div');
+      el.className = `floating-score font-en text-2xl sm:text-3xl ${colorClass}`;
+      el.textContent = text;
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 860);
+    }
+
+    /* =========================================================================
+       8. START GAME & COUNTDOWN
+       ========================================================================= */
+    function startGame(mode) {
+      getAudioCtx();
+      clearAllTimers();
+      stopConfetti();
+
+      state.mode = mode;
+      state.missedMap.clear();
+      state.currentItem = null;
+      state.scoreSaved = false;
+
+      if (mode === '1p' || mode === '2p') {
+        const pool = PHONICS_DATA.filter(i => state.selectedCats.has(i.cat));
+        if (pool.length === 0) {
+          const warn = document.getElementById('filter-warning');
+          warn.classList.remove('hidden');
+          playSound('wrong');
+          return;
+        }
+        state.pool = pool;
+      }
+
+      if (mode === '1p') {
+        state.p1Only = {
+          timeLeft: 60,
+          score: 0,
+          combo: 0,
+          maxCombo: 0,
+          correctCount: 0,
+          totalCount: 0
+        };
+        update1PHUD();
+        showScreen('screen-1p');
+        runCountdown(() => {
+          loadNext1PQuestion();
+          start1PTimer();
+        });
+      } else if (mode === '2p') {
+        const isTimed = state.winCondition === '60s';
+        state.p2Battle = {
+          round: 1,
+          maxRounds: isTimed ? 999 : parseInt(state.winCondition, 10),
+          timeLeft: 60,
+          p1Score: 0,
+          p2Score: 0,
+          p1Wins: 0,
+          p2Wins: 0,
+          p1LockedUntil: 0,
+          p2LockedUntil: 0,
+          p1LockInterval: null,
+          p2LockInterval: null
+        };
+        document.getElementById('p1-lockout').classList.add('hidden');
+        document.getElementById('p2-lockout').classList.add('hidden');
+        update2PHUD();
+        showScreen('screen-2p');
+        runCountdown(() => {
+          loadNext2PQuestion();
+          if (isTimed) start2PTimer();
+        });
+      } else if (mode === 'stage') {
+        state.stage = {
+          index: 0,
+          score: 0,
+          stageStartScore: 0,
+          combo: 0,
+          maxCombo: 0,
+          correctInStage: 0,
+          totalCorrect: 0,
+          totalAttempts: 0,
+          hearts: 3,
+          timeLeft: STAGE_CONFIG[0].timeLimit,
+          clearedAll: false
+        };
+        beginStage(0);
+      }
+    }
+
+    function runCountdown(onComplete) {
+      const overlay = document.getElementById('countdown-overlay');
+      const textEl = document.getElementById('countdown-text');
+      let count = 3;
+
+      overlay.classList.remove('hidden');
+      textEl.textContent = count;
+      textEl.classList.remove('animate-pop');
+      void textEl.offsetWidth;
+      textEl.classList.add('animate-pop');
+      playSound('tick');
+
+      state.countdownTimer = setInterval(() => {
+        count--;
+        if (count > 0) {
+          textEl.textContent = count;
+          textEl.classList.remove('animate-pop');
+          void textEl.offsetWidth;
+          textEl.classList.add('animate-pop');
+          playSound('tick');
+        } else if (count === 0) {
+          textEl.textContent = 'GO!';
+          textEl.classList.remove('animate-pop');
+          void textEl.offsetWidth;
+          textEl.classList.add('animate-pop');
+          playSound('go');
+        } else {
+          clearInterval(state.countdownTimer);
+          state.countdownTimer = null;
+          overlay.classList.add('hidden');
+          onComplete();
+        }
+      }, 650);
+    }
+
+    function restartSameMode() {
+      startGame(state.mode);
+    }
+
+    /* =========================================================================
+       9. 1P SPEED CHALLENGE LOGIC
+       ========================================================================= */
+    function update1PHUD() {
+      const p = state.p1Only;
+      document.getElementById('p1-only-timer').textContent = Math.max(0, Math.ceil(p.timeLeft));
+      document.getElementById('p1-only-score').textContent = p.score.toLocaleString();
+
+      const comboEl = document.getElementById('p1-only-combo');
+      const comboBox = document.getElementById('p1-only-combo-box');
+      if (p.combo >= 10) {
+        comboEl.textContent = `${p.combo} 🔥`;
+        comboBox.classList.add('fever-glow');
+      } else if (p.combo >= 3) {
+        comboEl.textContent = `${p.combo} ⚡`;
+        comboBox.classList.remove('fever-glow');
+      } else {
+        comboEl.textContent = p.combo;
+        comboBox.classList.remove('fever-glow');
+      }
+
+      const pct = Math.max(0, (p.timeLeft / 60) * 100);
+      document.getElementById('p1-only-timebar').style.width = `${pct}%`;
+    }
+
+    function start1PTimer() {
+      const startTime = Date.now();
+      const totalDuration = 60;
+      state.mainTimer = setInterval(() => {
+        const elapsed = (Date.now() - startTime) / 1000;
+        state.p1Only.timeLeft = Math.max(0, totalDuration - elapsed);
+        update1PHUD();
+        if (state.p1Only.timeLeft <= 0) {
+          clearInterval(state.mainTimer);
+          state.mainTimer = null;
+          finish1PGame();
+        }
+      }, 100);
+    }
+
+    function loadNext1PQuestion() {
+      const lastSym = state.currentItem ? state.currentItem.symbol : null;
+      const q = pickQuestion(state.pool, lastSym);
+      state.currentItem = q.item;
+      state.currentChoices = q.choices;
+      state.correctIndex = q.correctIndex;
+      state.questionStartTime = Date.now();
+      state.questionLocked = false;
+
+      document.getElementById('p1-only-cat').textContent = getCategoryLabel(q.item.cat);
+      const symEl = document.getElementById('p1-only-symbol');
+      symEl.textContent = q.item.symbol;
+      symEl.classList.remove('animate-pop');
+      void symEl.offsetWidth;
+      symEl.classList.add('animate-pop');
+
+      document.getElementById('p1-only-feedback').textContent = '';
+
+      const container = document.getElementById('p1-only-choices');
+      container.innerHTML = '';
+      q.choices.forEach((sound, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'choice-btn rounded-2xl p-4 sm:p-5 text-xl sm:text-2xl font-black text-slate-800 flex items-center justify-between gap-2';
+        btn.onclick = (e) => handle1PAnswer(idx, e.currentTarget);
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 font-en text-sm font-black flex items-center justify-center shrink-0">${idx + 1}</span>
+          <span class="flex-1 text-center">${sound}</span>
+          <span class="w-7 shrink-0"></span>
+        `;
+        container.appendChild(btn);
+      });
+    }
+
+    function handle1PAnswer(idx, btnEl) {
+      if (state.questionLocked || state.screen !== '1p') return;
+      state.questionLocked = true;
+      state.p1Only.totalCount++;
+
+      const buttons = document.querySelectorAll('#p1-only-choices button');
+      const card = document.getElementById('p1-only-card');
+      const fb = document.getElementById('p1-only-feedback');
+      const item = state.currentItem;
+
+      if (idx === state.correctIndex) {
+        state.p1Only.correctCount++;
+        state.p1Only.combo++;
+        if (state.p1Only.combo > state.p1Only.maxCombo) {
+          state.p1Only.maxCombo = state.p1Only.combo;
+        }
+
+        const reactionSec = (Date.now() - state.questionStartTime) / 1000;
+        const speedBonus = Math.max(0, Math.round((3.0 - reactionSec) * 35));
+        const mult = state.p1Only.combo >= 10 ? 3 : (state.p1Only.combo >= 5 ? 2 : (state.p1Only.combo >= 3 ? 1.5 : 1));
+        const points = Math.round((100 + speedBonus) * mult);
+        state.p1Only.score += points;
+
+        buttons[idx].classList.add('choice-correct');
+        fb.className = 'h-8 flex items-center justify-center text-base sm:text-lg font-black text-emerald-600';
+        fb.textContent = `⭕ 정답! 예: ${item.example} (+${points}점)`;
+
+        playSound(state.p1Only.combo >= 5 ? 'fever' : 'correct');
+        speakWord(item.speak);
+
+        if (btnEl) {
+          const rect = btnEl.getBoundingClientRect();
+          spawnFloatingScore(`+${points}`, rect.left + rect.width / 2, rect.top, mult >= 2 ? 'text-amber-500' : 'text-emerald-500');
+        }
+      } else {
+        state.p1Only.combo = 0;
+        recordMissed(item);
+
+        buttons[idx].classList.add('choice-wrong');
+        buttons[state.correctIndex].classList.add('choice-correct');
+        card.classList.remove('animate-shake');
+        void card.offsetWidth;
+        card.classList.add('animate-shake');
+
+        fb.className = 'h-8 flex items-center justify-center text-base sm:text-lg font-black text-rose-600';
+        fb.textContent = `❌ 정답은 [${item.sound}] · 예: ${item.example}`;
+        playSound('wrong');
+      }
+
+      update1PHUD();
+      state.nextQTimer = setTimeout(() => {
+        if (state.screen === '1p' && state.p1Only.timeLeft > 0) {
+          loadNext1PQuestion();
+        }
+      }, idx === state.correctIndex ? 480 : 900);
+    }
+
+    function finish1PGame() {
+      clearAllTimers();
+      const p = state.p1Only;
+      const acc = p.totalCount > 0 ? Math.round((p.correctCount / p.totalCount) * 100) : 0;
+
+      showResultScreen({
+        trophy: '🚀',
+        title: '1인 챌린지 종료!',
+        subtitle: `60초 동안 총 ${p.correctCount}개의 파닉스를 정확히 맞혔어요!`,
+        scoreForGrade: p.score,
+        gradeMode: '1p',
+        allowSave: true,
+        showRetryStage: false,
+        restartLabel: '🔄 다시 도전하기',
+        stats: [
+          { label: '최종 점수', value: `${p.score.toLocaleString()}점`, color: 'text-amber-600' },
+          { label: '정확도', value: `${acc}% (${p.correctCount}/${p.totalCount})`, color: 'text-emerald-600' },
+          { label: '최대 콤보', value: `${p.maxCombo} 콤보`, color: 'text-rose-500' }
+        ]
+      });
+      playSound('fanfare');
+      launchConfetti();
+    }
+
+    /* =========================================================================
+       10. 2P REALTIME BATTLE LOGIC
+       ========================================================================= */
+    function update2PHUD() {
+      const b = state.p2Battle;
+      document.getElementById('p1-score').textContent = b.p1Score.toLocaleString();
+      document.getElementById('p2-score').textContent = b.p2Score.toLocaleString();
+      document.getElementById('p1-wins').textContent = `${b.p1Wins}승`;
+      document.getElementById('p2-wins').textContent = `${b.p2Wins}승`;
+
+      const labelEl = document.getElementById('battle-mode-label');
+      const statusEl = document.getElementById('battle-status');
+      if (state.winCondition === '60s') {
+        labelEl.textContent = '60초 타임어택';
+        statusEl.textContent = `${Math.max(0, Math.ceil(b.timeLeft))}초`;
+      } else {
+        labelEl.textContent = `${b.maxRounds}문제 선착순`;
+        statusEl.textContent = `${Math.min(b.round, b.maxRounds)} / ${b.maxRounds}`;
+      }
+    }
+
+    function start2PTimer() {
+      const startTime = Date.now();
+      state.mainTimer = setInterval(() => {
+        const elapsed = (Date.now() - startTime) / 1000;
+        state.p2Battle.timeLeft = Math.max(0, 60 - elapsed);
+        update2PHUD();
+        if (state.p2Battle.timeLeft <= 0) {
+          clearInterval(state.mainTimer);
+          state.mainTimer = null;
+          finish2PGame();
+        }
+      }, 100);
+    }
+
+    function loadNext2PQuestion() {
+      const lastSym = state.currentItem ? state.currentItem.symbol : null;
+      const q = pickQuestion(state.pool, lastSym);
+      state.currentItem = q.item;
+      state.currentChoices = q.choices;
+      state.correctIndex = q.correctIndex;
+      state.questionStartTime = Date.now();
+      state.questionLocked = false;
+
+      document.getElementById('battle-cat').textContent = getCategoryLabel(q.item.cat);
+      const symEl = document.getElementById('battle-symbol');
+      symEl.textContent = q.item.symbol;
+      symEl.classList.remove('animate-pop');
+      void symEl.offsetWidth;
+      symEl.classList.add('animate-pop');
+
+      document.getElementById('battle-feedback').textContent = '';
+
+      const p1Keys = ['Q', 'W', 'E', 'R'];
+      const p2Keys = ['U', 'I', 'O', 'P'];
+
+      const p1Container = document.getElementById('p1-choices');
+      const p2Container = document.getElementById('p2-choices');
+      p1Container.innerHTML = '';
+      p2Container.innerHTML = '';
+
+      q.choices.forEach((sound, idx) => {
+        // Blue Team Button
+        const b1 = document.createElement('button');
+        b1.type = 'button';
+        b1.className = 'choice-btn p1-btn rounded-2xl p-3.5 sm:p-4 text-lg sm:text-xl font-black text-slate-800 flex items-center justify-between gap-1.5';
+        b1.onclick = (e) => handle2PAnswer(1, idx, e.currentTarget);
+        b1.innerHTML = `
+          <span class="w-6 h-6 rounded-lg bg-blue-100 text-blue-700 font-en text-xs font-black flex items-center justify-center shrink-0">${p1Keys[idx]}</span>
+          <span class="flex-1 text-center">${sound}</span>
+        `;
+        p1Container.appendChild(b1);
+
+        // Red Team Button
+        const b2 = document.createElement('button');
+        b2.type = 'button';
+        b2.className = 'choice-btn p2-btn rounded-2xl p-3.5 sm:p-4 text-lg sm:text-xl font-black text-slate-800 flex items-center justify-between gap-1.5';
+        b2.onclick = (e) => handle2PAnswer(2, idx, e.currentTarget);
+        b2.innerHTML = `
+          <span class="w-6 h-6 rounded-lg bg-rose-100 text-rose-700 font-en text-xs font-black flex items-center justify-center shrink-0">${p2Keys[idx]}</span>
+          <span class="flex-1 text-center">${sound}</span>
+        `;
+        p2Container.appendChild(b2);
+      });
+    }
+
+    function apply2PLockout(player) {
+      const b = state.p2Battle;
+      const now = Date.now();
+      const durationMs = 1500;
+      const overlay = document.getElementById(player === 1 ? 'p1-lockout' : 'p2-lockout');
+      const timerText = document.getElementById(player === 1 ? 'p1-lock-timer' : 'p2-lock-timer');
+
+      if (player === 1) {
+        b.p1LockedUntil = now + durationMs;
+        if (b.p1LockInterval) clearInterval(b.p1LockInterval);
+      } else {
+        b.p2LockedUntil = now + durationMs;
+        if (b.p2LockInterval) clearInterval(b.p2LockInterval);
+      }
+
+      overlay.classList.remove('hidden');
+      timerText.textContent = '1.5s';
+
+      const intervalId = setInterval(() => {
+        const rem = ((player === 1 ? b.p1LockedUntil : b.p2LockedUntil) - Date.now()) / 1000;
+        if (rem <= 0) {
+          clearInterval(intervalId);
+          overlay.classList.add('hidden');
+          if (player === 1) b.p1LockInterval = null;
+          else b.p2LockInterval = null;
+        } else {
+          timerText.textContent = `${rem.toFixed(1)}s`;
+        }
+      }, 100);
+
+      if (player === 1) b.p1LockInterval = intervalId;
+      else b.p2LockInterval = intervalId;
+    }
+
+    function handle2PAnswer(player, idx, btnEl) {
+      if (state.questionLocked || state.screen !== '2p') return;
+      const b = state.p2Battle;
+      const now = Date.now();
+
+      if (player === 1 && now < b.p1LockedUntil) return;
+      if (player === 2 && now < b.p2LockedUntil) return;
+
+      const pButtons = document.querySelectorAll(player === 1 ? '#p1-choices button' : '#p2-choices button');
+      const fb = document.getElementById('battle-feedback');
+      const item = state.currentItem;
+
+      if (idx === state.correctIndex) {
+        state.questionLocked = true;
+        const reactionSec = (now - state.questionStartTime) / 1000;
+        const speedBonus = Math.max(0, Math.round((3.5 - reactionSec) * 20));
+        const pts = 100 + speedBonus;
+
+        if (player === 1) {
+          b.p1Score += pts;
+          b.p1Wins++;
+        } else {
+          b.p2Score += pts;
+          b.p2Wins++;
+        }
+
+        // Highlight correct button on both panels
+        document.querySelectorAll('#p1-choices button')[idx].classList.add('choice-correct');
+        document.querySelectorAll('#p2-choices button')[idx].classList.add('choice-correct');
+
+        fb.className = `h-7 flex items-center justify-center text-sm sm:text-lg font-black ${player === 1 ? 'text-blue-600' : 'text-rose-600'}`;
+        fb.textContent = `${player === 1 ? '🔵 블루 팀' : '🔴 레드 팀'} 선취! (+${pts}점) · 예: ${item.example}`;
+
+        playSound('correct');
+        speakWord(item.speak);
+
+        if (btnEl) {
+          const rect = btnEl.getBoundingClientRect();
+          spawnFloatingScore(`+${pts}`, rect.left + rect.width / 2, rect.top, player === 1 ? 'text-blue-500' : 'text-rose-500');
+        }
+
+        // Clear any active lockouts before next round
+        if (b.p1LockInterval) clearInterval(b.p1LockInterval);
+        if (b.p2LockInterval) clearInterval(b.p2LockInterval);
+        b.p1LockedUntil = 0;
+        b.p2LockedUntil = 0;
+        document.getElementById('p1-lockout').classList.add('hidden');
+        document.getElementById('p2-lockout').classList.add('hidden');
+
+        b.round++;
+        update2PHUD();
+
+        const reachedRoundLimit = state.winCondition !== '60s' && b.round > b.maxRounds;
+        state.nextQTimer = setTimeout(() => {
+          if (state.screen !== '2p') return;
+          if (reachedRoundLimit || (state.winCondition === '60s' && b.timeLeft <= 0)) {
+            finish2PGame();
+          } else {
+            loadNext2PQuestion();
+          }
+        }, 780);
+      } else {
+        // Wrong answer -> lock out this player for 1.5s
+        recordMissed(item);
+        pButtons[idx].classList.add('choice-wrong');
+        const panel = document.getElementById(player === 1 ? 'p1-panel' : 'p2-panel');
+        panel.classList.remove('animate-shake');
+        void panel.offsetWidth;
+        panel.classList.add('animate-shake');
+        playSound('wrong');
+        apply2PLockout(player);
+      }
+    }
+
+    function finish2PGame() {
+      clearAllTimers();
+      const b = state.p2Battle;
+      let trophy = '🤝';
+      let title = '무승부!';
+      let subtitle = '두 팀 모두 막상막하의 파닉스 실력이에요!';
+      const topScore = Math.max(b.p1Score, b.p2Score);
+
+      if (b.p1Score > b.p2Score) {
+        trophy = '🔵🏆';
+        title = '블루 팀 승리!';
+        subtitle = `블루 팀이 ${b.p1Score.toLocaleString()}점으로 승리했습니다!`;
+      } else if (b.p2Score > b.p1Score) {
+        trophy = '🔴🏆';
+        title = '레드 팀 승리!';
+        subtitle = `레드 팀이 ${b.p2Score.toLocaleString()}점으로 승리했습니다!`;
+      }
+
+      showResultScreen({
+        trophy,
+        title,
+        subtitle,
+        scoreForGrade: topScore,
+        gradeMode: '2p',
+        allowSave: false,
+        showRetryStage: false,
+        restartLabel: '⚔️ 한 판 더 대결!',
+        stats: [
+          { label: '🔵 블루 팀', value: `${b.p1Score.toLocaleString()}점 (${b.p1Wins}승)`, color: 'text-blue-600' },
+          { label: '🔴 레드 팀', value: `${b.p2Score.toLocaleString()}점 (${b.p2Wins}승)`, color: 'text-rose-600' },
+          { label: '진행 라운드', value: `${b.p1Wins + b.p2Wins}문제`, color: 'text-indigo-600' }
+        ]
+      });
+      playSound('fanfare');
+      launchConfetti();
+    }
+
+    /* =========================================================================
+       11. STAGE ADVENTURE MODE (5 Stages + Final Ending)
+       ========================================================================= */
+    function renderStageMap() {
+      const mapEl = document.getElementById('stage-map');
+      mapEl.innerHTML = '';
+      STAGE_CONFIG.forEach((cfg, i) => {
+        const isDone = i < state.stage.index;
+        const isCurrent = i === state.stage.index;
+
+        const node = document.createElement('div');
+        node.className = `flex-1 rounded-xl py-1.5 px-1 text-center transition border-2 ${
+          isCurrent
+            ? 'bg-emerald-500 text-white border-emerald-600 shadow-sm scale-[1.03]'
+            : isDone
+              ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+              : 'bg-slate-50 text-slate-400 border-slate-200'
+        }`;
+        node.innerHTML = `
+          <div class="text-sm sm:text-base leading-none">${isDone ? '✅' : cfg.icon}</div>
+          <div class="text-[10px] sm:text-[11px] font-black mt-0.5 truncate">S${cfg.stage}</div>
+        `;
+        mapEl.appendChild(node);
+      });
+    }
+
+    function updateStageHUD() {
+      const cfg = STAGE_CONFIG[state.stage.index];
+      const s = state.stage;
+
+      document.getElementById('stage-timer').textContent = Math.max(0, Math.ceil(s.timeLeft));
+      document.getElementById('stage-score').textContent = s.score.toLocaleString();
+      document.getElementById('stage-progress-text').textContent = `${s.correctInStage} / ${cfg.target}`;
+
+      const fullHearts = Math.max(0, s.hearts);
+      const emptyHearts = Math.max(0, 3 - fullHearts);
+      document.getElementById('stage-hearts').textContent = '❤️'.repeat(fullHearts) + '🖤'.repeat(emptyHearts);
+
+      const pct = Math.max(0, (s.timeLeft / cfg.timeLimit) * 100);
+      document.getElementById('stage-timebar').style.width = `${pct}%`;
+
+      document.getElementById('stage-badge').textContent = `STAGE ${cfg.stage} · ${cfg.icon} ${cfg.name}`;
+
+      const comboBadge = document.getElementById('stage-combo-badge');
+      if (s.combo >= 3) {
+        comboBadge.classList.remove('hidden');
+        comboBadge.textContent = s.combo >= 10 ? `🔥 ${s.combo} 콤보!` : `⚡ ${s.combo} 콤보`;
+      } else {
+        comboBadge.classList.add('hidden');
+      }
+    }
+
+    function beginStage(stageIdx) {
+      clearAllTimers();
+      const cfg = STAGE_CONFIG[stageIdx];
+      state.stage.index = stageIdx;
+      state.stage.stageStartScore = state.stage.score;
+      state.stage.correctInStage = 0;
+      state.stage.hearts = 3;
+      state.stage.timeLeft = cfg.timeLimit;
+      state.stage.combo = 0;
+      state.currentItem = null;
+
+      state.pool = PHONICS_DATA.filter(item => cfg.cats.includes(item.cat));
+      renderStageMap();
+      updateStageHUD();
+      showScreen('screen-stage');
+
+      runCountdown(() => {
+        loadNextStageQuestion();
+        startStageTimer();
+      });
+    }
+
+    function startStageTimer() {
+      const cfg = STAGE_CONFIG[state.stage.index];
+      const startTime = Date.now();
+      state.mainTimer = setInterval(() => {
+        const elapsed = (Date.now() - startTime) / 1000;
+        state.stage.timeLeft = Math.max(0, cfg.timeLimit - elapsed);
+        updateStageHUD();
+        if (state.stage.timeLeft <= 0) {
+          clearInterval(state.mainTimer);
+          state.mainTimer = null;
+          failStage('시간이 모두 지났어요!');
+        }
+      }, 100);
+    }
+
+    function loadNextStageQuestion() {
+      const lastSym = state.currentItem ? state.currentItem.symbol : null;
+      const q = pickQuestion(state.pool, lastSym);
+      state.currentItem = q.item;
+      state.currentChoices = q.choices;
+      state.correctIndex = q.correctIndex;
+      state.questionStartTime = Date.now();
+      state.questionLocked = false;
+
+      const symEl = document.getElementById('stage-symbol');
+      symEl.textContent = q.item.symbol;
+      symEl.classList.remove('animate-pop');
+      void symEl.offsetWidth;
+      symEl.classList.add('animate-pop');
+
+      document.getElementById('stage-feedback').textContent = '';
+
+      const container = document.getElementById('stage-choices');
+      container.innerHTML = '';
+      q.choices.forEach((sound, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'choice-btn rounded-2xl p-4 sm:p-5 text-xl sm:text-2xl font-black text-slate-800 flex items-center justify-between gap-2';
+        btn.onclick = (e) => handleStageAnswer(idx, e.currentTarget);
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 font-en text-sm font-black flex items-center justify-center shrink-0">${idx + 1}</span>
+          <span class="flex-1 text-center">${sound}</span>
+          <span class="w-7 shrink-0"></span>
+        `;
+        container.appendChild(btn);
+      });
+    }
+
+    function handleStageAnswer(idx, btnEl) {
+      if (state.questionLocked || state.screen !== 'stage') return;
+      state.questionLocked = true;
+      state.stage.totalAttempts++;
+
+      const cfg = STAGE_CONFIG[state.stage.index];
+      const buttons = document.querySelectorAll('#stage-choices button');
+      const card = document.getElementById('stage-card');
+      const fb = document.getElementById('stage-feedback');
+      const item = state.currentItem;
+
+      if (idx === state.correctIndex) {
+        state.stage.correctInStage++;
+        state.stage.totalCorrect++;
+        state.stage.combo++;
+        if (state.stage.combo > state.stage.maxCombo) {
+          state.stage.maxCombo = state.stage.combo;
+        }
+
+        const reactionSec = (Date.now() - state.questionStartTime) / 1000;
+        const speedBonus = Math.max(0, Math.round((3.0 - reactionSec) * 40));
+        const mult = state.stage.combo >= 10 ? 2.5 : (state.stage.combo >= 5 ? 2 : (state.stage.combo >= 3 ? 1.5 : 1));
+        const pts = Math.round((120 + speedBonus) * mult);
+        state.stage.score += pts;
+
+        buttons[idx].classList.add('choice-correct');
+        fb.className = 'h-8 flex items-center justify-center text-sm sm:text-lg font-black text-emerald-600';
+        fb.textContent = `⭕ 정답! 예: ${item.example} (+${pts}점)`;
+
+        playSound(state.stage.combo >= 5 ? 'fever' : 'correct');
+        speakWord(item.speak);
+
+        if (btnEl) {
+          const rect = btnEl.getBoundingClientRect();
+          spawnFloatingScore(`+${pts}`, rect.left + rect.width / 2, rect.top, 'text-emerald-500');
+        }
+
+        updateStageHUD();
+
+        if (state.stage.correctInStage >= cfg.target) {
+          // Stage Cleared!
+          if (state.mainTimer) {
+            clearInterval(state.mainTimer);
+            state.mainTimer = null;
+          }
+          state.nextQTimer = setTimeout(() => completeStage(), 550);
+        } else {
+          state.nextQTimer = setTimeout(() => {
+            if (state.screen === 'stage') loadNextStageQuestion();
+          }, 480);
+        }
+      } else {
+        state.stage.combo = 0;
+        state.stage.hearts--;
+        recordMissed(item);
+
+        buttons[idx].classList.add('choice-wrong');
+        buttons[state.correctIndex].classList.add('choice-correct');
+        card.classList.remove('animate-shake');
+        void card.offsetWidth;
+        card.classList.add('animate-shake');
+
+        fb.className = 'h-8 flex items-center justify-center text-sm sm:text-lg font-black text-rose-600';
+        fb.textContent = `❌ 정답은 [${item.sound}] · 예: ${item.example}`;
+        playSound('wrong');
+        updateStageHUD();
+
+        if (state.stage.hearts <= 0) {
+          if (state.mainTimer) {
+            clearInterval(state.mainTimer);
+            state.mainTimer = null;
+          }
+          state.nextQTimer = setTimeout(() => failStage('생명을 모두 사용했어요!'), 850);
+        } else {
+          state.nextQTimer = setTimeout(() => {
+            if (state.screen === 'stage') loadNextStageQuestion();
+          }, 950);
+        }
+      }
+    }
+
+    function completeStage() {
+      const cfg = STAGE_CONFIG[state.stage.index];
+      const timeBonus = Math.round(state.stage.timeLeft * 15);
+      const heartBonus = state.stage.hearts * 100;
+      const totalClearBonus = cfg.clearBonus + heartBonus;
+      state.stage.score += totalClearBonus + timeBonus;
+      updateStageHUD();
+
+      // Check if Final Stage (Stage 5) cleared
+      if (state.stage.index >= STAGE_CONFIG.length - 1) {
+        state.stage.clearedAll = true;
+        finishStageAdventure(true, '');
+        return;
+      }
+
+      // Show Stage Clear Intermission Overlay
+      const nextCfg = STAGE_CONFIG[state.stage.index + 1];
+      document.getElementById('stage-clear-icon').textContent = cfg.icon;
+      document.getElementById('stage-clear-subtitle').textContent = `STAGE ${cfg.stage} CLEAR!`;
+      document.getElementById('stage-clear-title').textContent = `${cfg.name} 정복 완료!`;
+      document.getElementById('stage-bonus-clear').textContent = `+${totalClearBonus.toLocaleString()}점`;
+      document.getElementById('stage-bonus-time').textContent = `+${timeBonus.toLocaleString()}점`;
+      document.getElementById('stage-bonus-total').textContent = `${state.stage.score.toLocaleString()}점`;
+      document.getElementById('stage-next-preview').textContent = `다음 목적지: ${nextCfg.icon} Stage ${nextCfg.stage} [${nextCfg.name}] — ${nextCfg.desc}`;
+
+      document.getElementById('stage-clear-overlay').classList.remove('hidden');
+      playSound('stageClear');
+      launchConfetti();
+    }
+
+    function nextStage() {
+      stopConfetti();
+      document.getElementById('stage-clear-overlay').classList.add('hidden');
+      beginStage(state.stage.index + 1);
+    }
+
+    function failStage(reason) {
+      finishStageAdventure(false, reason);
+    }
+
+    function retryCurrentStage() {
+      // Restore score back to start of this stage and retry
+      state.stage.score = state.stage.stageStartScore;
+      beginStage(state.stage.index);
+    }
+
+    function finishStageAdventure(isVictory, failReason) {
+      clearAllTimers();
+      const s = state.stage;
+      const cfg = STAGE_CONFIG[s.index];
+      const acc = s.totalAttempts > 0 ? Math.round((s.totalCorrect / s.totalAttempts) * 100) : 0;
+
+      if (isVictory) {
+        showResultScreen({
+          trophy: '👑🎉',
+          title: 'FINAL ENDING! 파닉스 왕국 정복!',
+          subtitle: '축하합니다! 5단계 보스전까지 모든 스테이지를 완벽하게 클리어했어요!',
+          scoreForGrade: s.score,
+          gradeMode: 'stage',
+          allowSave: true,
+          showRetryStage: false,
+          restartLabel: '🗺️ 1단계부터 다시 도전',
+          stats: [
+            { label: '최종 엔딩 점수', value: `${s.score.toLocaleString()}점`, color: 'text-amber-600' },
+            { label: '클리어 단계', value: '5 / 5 ALL CLEAR', color: 'text-emerald-600' },
+            { label: '정확도 / 최대콤보', value: `${acc}% · ${s.maxCombo}콤보`, color: 'text-indigo-600' }
+          ]
+        });
+        playSound('fanfare');
+        launchConfetti();
+      } else {
+        showResultScreen({
+          trophy: '💪',
+          title: `STAGE ${cfg.stage} 도전 실패`,
+          subtitle: `${failReason} (${cfg.icon} ${cfg.name}에서 멈췄어요. 다시 도전해 볼까요?)`,
+          scoreForGrade: s.score,
+          gradeMode: 'stage',
+          allowSave: s.score > 0,
+          showRetryStage: true,
+          restartLabel: '🔄 1단계부터 처음부터',
+          stats: [
+            { label: '현재 누적 점수', value: `${s.score.toLocaleString()}점`, color: 'text-amber-600' },
+            { label: '도달 스테이지', value: `STAGE ${cfg.stage} / 5`, color: 'text-rose-600' },
+            { label: '총 정답 수', value: `${s.totalCorrect}문제 (${acc}%)`, color: 'text-indigo-600' }
+          ]
+        });
+        playSound('fail');
+      }
+    }
+
+    /* =========================================================================
+       12. RESULT SCREEN & MISSED PHONICS REVIEW
+       ========================================================================= */
+    function showResultScreen(opts) {
+      showScreen('screen-result');
+
+      document.getElementById('result-trophy').textContent = opts.trophy;
+      document.getElementById('result-title').textContent = opts.title;
+      document.getElementById('result-subtitle').textContent = opts.subtitle;
+
+      // Grade Badge
+      const grade = getScoreGrade(opts.scoreForGrade, opts.gradeMode);
+      state.lastFinalScore = opts.scoreForGrade;
+      state.lastGradeLetter = grade.letter;
+
+      const gradeBox = document.getElementById('result-grade-box');
+      const gradeCard = document.getElementById('grade-card');
+      gradeBox.classList.remove('hidden');
+      gradeCard.className = `inline-flex items-center gap-4 px-6 py-4 rounded-3xl border-4 shadow-lg animate-grade ${grade.cardClass}`;
+      document.getElementById('grade-letter').textContent = grade.letter;
+      document.getElementById('grade-label').textContent = opts.gradeMode === '2p' ? '우승 팀 등급' : '최종 등급';
+      document.getElementById('grade-title').textContent = grade.title;
+      document.getElementById('grade-desc').textContent = grade.desc;
+
+      // Stats Cards
+      const statsEl = document.getElementById('result-stats');
+      statsEl.innerHTML = '';
+      opts.stats.forEach(st => {
+        const card = document.createElement('div');
+        card.className = 'bg-slate-50 rounded-2xl p-3.5 border-2 border-slate-100';
+        card.innerHTML = `
+          <div class="text-xs font-bold text-slate-400 mb-1">${st.label}</div>
+          <div class="font-en text-lg sm:text-xl font-black ${st.color}">${st.value}</div>
+        `;
+        statsEl.appendChild(card);
+      });
+
+      // Save Score Form
+      const saveBox = document.getElementById('save-score-box');
+      const saveMsg = document.getElementById('save-score-msg');
+      const nameInput = document.getElementById('player-name-input');
+      saveMsg.classList.add('hidden');
+      nameInput.value = '';
+      if (opts.allowSave) {
+        saveBox.classList.remove('hidden');
+      } else {
+        saveBox.classList.add('hidden');
+      }
+
+      // Retry Stage & Restart Labels
+      const retryBtn = document.getElementById('btn-retry-stage');
+      if (opts.showRetryStage) {
+        retryBtn.classList.remove('hidden');
+      } else {
+        retryBtn.classList.add('hidden');
+      }
+      document.getElementById('btn-restart-mode').textContent = opts.restartLabel;
+
+      // Missed Phonics Review (오답 노트)
+      const missedSection = document.getElementById('missed-section');
+      const missedList = document.getElementById('missed-list');
+      missedList.innerHTML = '';
+
+      if (state.missedMap.size > 0) {
+        missedSection.classList.remove('hidden');
+        state.missedMap.forEach(item => {
+          const row = document.createElement('div');
+          row.className = 'bg-rose-50/70 rounded-2xl p-3 border border-rose-200 flex items-center justify-between gap-3';
+          row.innerHTML = `
+            <div class="flex items-center gap-3">
+              <span class="font-en text-2xl font-black text-rose-700 min-w-[3.2rem] text-center bg-white rounded-xl py-1 px-2 border border-rose-200">${item.symbol}</span>
+              <div>
+                <div class="text-sm sm:text-base font-black text-slate-800">${item.sound}</div>
+                <div class="text-xs font-bold text-slate-500">예: ${item.example}</div>
+              </div>
+            </div>
+            <button type="button" onclick="speakWord('${item.speak}')" class="px-3 py-2 rounded-xl bg-white hover:bg-rose-100 border border-rose-200 text-xs font-black text-rose-700 shrink-0 transition" title="발음 듣기">
+              🔊 듣기
+            </button>
+          `;
+          missedList.appendChild(row);
+        });
+      } else {
+        missedSection.classList.add('hidden');
+      }
+    }
+
+    /* =========================================================================
+       13. CLASSROOM TOP 10 LEADERBOARD (localStorage)
+       ========================================================================= */
+    function loadLeaderboard() {
+      try {
+        const raw = localStorage.getItem(LEADERBOARD_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLeaderboard(entries) {
+      try {
+        localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(entries));
+      } catch (e) {
+        // Storage disabled in restricted iframe
+      }
+    }
+
+    function savePlayerScore() {
+      if (state.scoreSaved) return;
+      const input = document.getElementById('player-name-input');
+      const name = input.value.trim() || '파닉스 도전자';
+      const modeTag = state.mode === 'stage'
+        ? (state.stage.clearedAll ? '스테이지 완주' : `스테이지 S${state.stage.index + 1}`)
+        : '1인 챌린지';
+
+      const entries = loadLeaderboard();
+      entries.push({
+        name,
+        score: state.lastFinalScore,
+        grade: state.lastGradeLetter,
+        mode: modeTag,
+        date: new Date().toLocaleDateString('ko-KR')
+      });
+      entries.sort((a, b) => b.score - a.score);
+      const top10 = entries.slice(0, 10);
+      saveLeaderboard(top10);
+
+      state.scoreSaved = true;
+      document.getElementById('save-score-msg').classList.remove('hidden');
+      renderMiniLeaderboard();
+      playSound('correct');
+    }
+
+    function renderMiniLeaderboard() {
+      const el = document.getElementById('mini-leaderboard');
+      const entries = loadLeaderboard().slice(0, 3);
+      if (entries.length === 0) {
+        el.innerHTML = '<div class="text-slate-400 py-1">아직 등록된 기록이 없어요. 첫 1등에 도전해보세요!</div>';
+        return;
+      }
+      const medals = ['🥇', '🥈', '🥉'];
+      el.innerHTML = entries.map((e, i) => `
+        <div class="flex items-center justify-between gap-2">
+          <span class="truncate font-bold">${medals[i]} ${escapeHtml(e.name)} <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-200/80 text-amber-900 font-black">${e.grade || 'A'}</span></span>
+          <span class="font-en font-black text-amber-700 shrink-0">${e.score.toLocaleString()}점</span>
+        </div>
+      `).join('');
+    }
+
+    function openLeaderboardModal() {
+      const list = document.getElementById('full-leaderboard-list');
+      const entries = loadLeaderboard();
+      hideResetConfirm();
+
+      if (entries.length === 0) {
+        list.innerHTML = '<div class="text-center py-8 text-slate-400 font-bold text-sm">아직 등록된 교실 랭킹이 없습니다.<br/>게임을 플레이하고 첫 기록을 남겨보세요!</div>';
+      } else {
+        const medals = ['🥇', '🥈', '🥉'];
+        list.innerHTML = entries.map((e, i) => `
+          <div class="flex items-center justify-between gap-2 p-3 rounded-2xl ${i < 3 ? 'bg-amber-50 border border-amber-200' : 'bg-slate-50 border border-slate-100'}">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="font-en font-black text-base w-7 text-center shrink-0">${medals[i] || (i + 1)}</span>
+              <div class="min-w-0">
+                <div class="font-black text-sm text-slate-800 truncate flex items-center gap-1.5">
+                  <span>${escapeHtml(e.name)}</span>
+                  <span class="font-en text-[11px] px-1.5 py-0.5 rounded-md bg-indigo-100 text-indigo-800 font-black">${e.grade || 'A'}</span>
+                </div>
+                <div class="text-[11px] font-bold text-slate-400">${escapeHtml(e.mode || '1인 챌린지')} · ${e.date || ''}</div>
+              </div>
+            </div>
+            <div class="font-en font-black text-base text-amber-600 shrink-0">${e.score.toLocaleString()}점</div>
+          </div>
+        `).join('');
+      }
+      document.getElementById('modal-leaderboard').classList.remove('hidden');
+      playSound('tick');
+    }
+
+    function closeLeaderboardModal() {
+      document.getElementById('modal-leaderboard').classList.add('hidden');
+    }
+
+    function showResetConfirm() {
+      document.getElementById('btn-reset-lb').classList.add('hidden');
+      document.getElementById('reset-confirm-box').classList.remove('hidden');
+    }
+
+    function hideResetConfirm() {
+      document.getElementById('btn-reset-lb').classList.remove('hidden');
+      document.getElementById('reset-confirm-box').classList.add('hidden');
+    }
+
+    function confirmResetLeaderboard() {
+      saveLeaderboard([]);
+      renderMiniLeaderboard();
+      openLeaderboardModal();
+      playSound('tick');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    /* =========================================================================
+       14. KEYBOARD CONTROLS
+       ========================================================================= */
+    function handleKeyDown(e) {
+      // Ignore keyboard shortcuts while typing name in input field
+      if (document.activeElement && document.activeElement.tagName === 'INPUT') {
+        if (e.key === 'Enter' && !document.getElementById('save-score-box').classList.contains('hidden')) {
+          savePlayerScore();
+        }
+        return;
+      }
+
+      const key = e.key.toLowerCase();
+
+      if (state.screen === '1p') {
+        const idx = ['1', '2', '3', '4'].indexOf(key);
+        if (idx !== -1) {
+          const btn = document.querySelectorAll('#p1-only-choices button')[idx];
+          handle1PAnswer(idx, btn);
+        }
+      } else if (state.screen === 'stage') {
+        const idx = ['1', '2', '3', '4'].indexOf(key);
+        if (idx !== -1) {
+          const btn = document.querySelectorAll('#stage-choices button')[idx];
+          handleStageAnswer(idx, btn);
+        }
+      } else if (state.screen === '2p') {
+        const p1Idx = ['q', 'w', 'e', 'r'].indexOf(key);
+        if (p1Idx !== -1) {
+          const btn = document.querySelectorAll('#p1-choices button')[p1Idx];
+          handle2PAnswer(1, p1Idx, btn);
+        }
+        const p2Idx = ['u', 'i', 'o', 'p'].indexOf(key);
+        if (p2Idx !== -1) {
+          const btn = document.querySelectorAll('#p2-choices button')[p2Idx];
+          handle2PAnswer(2, p2Idx, btn);
+        }
+      }
+    }
+
+    /* =========================================================================
+       15. CONFETTI CELEBRATION EFFECT
+       ========================================================================= */
+    let confettiCanvas, confettiCtx;
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function initConfettiCanvas() {
+      confettiCanvas = document.getElementById('confetti-canvas');
+      confettiCtx = confettiCanvas.getContext('2d');
+      resizeConfetti();
+      window.addEventListener('resize', resizeConfetti);
+    }
+
+    function resizeConfetti() {
+      if (!confettiCanvas) return;
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    function launchConfetti() {
+      stopConfetti();
+      const colors = ['#6366f1', '#3b82f6', '#10b981', '#f59e0b', '#f43f5e', '#a855f7'];
+      confettiParticles = [];
+      for (let i = 0; i < 110; i++) {
+        confettiParticles.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -20 - Math.random() * confettiCanvas.height * 0.4,
+          w: 7 + Math.random() * 6,
+          h: 10 + Math.random() * 6,
+          vx: (Math.random() - 0.5) * 4,
+          vy: 2.5 + Math.random() * 4.5,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.2,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+      animateConfetti();
+    }
+
+    function animateConfetti() {
+      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      let active = 0;
+      for (const p of confettiParticles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+        if (p.y < confettiCanvas.height + 30) {
+          active++;
+          confettiCtx.save();
+          confettiCtx.translate(p.x, p.y);
+          confettiCtx.rotate(p.rot);
+          confettiCtx.fillStyle = p.color;
+          confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          confettiCtx.restore();
+        }
+      }
+      if (active > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        stopConfetti();
+      }
+    }
+
+    function stopConfetti() {
+      if (confettiAnimId) {
+        cancelAnimationFrame(confettiAnimId);
+        confettiAnimId = null;
+      }
+      if (confettiCtx && confettiCanvas) {
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+      confettiParticles = [];
+    }
+
+    // Boot app
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>

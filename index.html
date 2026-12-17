@@ -84,6 +84,122 @@
       box-shadow: 0 1px 0 #047857, 0 3px 6px rgba(5, 150, 105, 0.2);
     }
 
+    .btn-cyan {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      box-shadow: 0 5px 0 #0369a1, 0 8px 15px rgba(2, 132, 199, 0.28);
+    }
+    .btn-cyan:active:not(:disabled) {
+      box-shadow: 0 1px 0 #0369a1, 0 3px 6px rgba(2, 132, 199, 0.2);
+    }
+
+    /* Phonics Rain (소나기) Playfield Styles */
+    .rain-sky-1 {
+      background: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 52%, #e0f2fe 86%, #0284c7 100%);
+    }
+    .rain-sky-2 {
+      background: linear-gradient(180deg, #6366f1 0%, #fb923c 55%, #fde68a 86%, #0369a1 100%);
+    }
+    .rain-sky-3 {
+      background: linear-gradient(180deg, #312e81 0%, #6d28d9 52%, #c084fc 86%, #1e3a8a 100%);
+    }
+    .rain-sky-4 {
+      background: linear-gradient(180deg, #0f172a 0%, #1e293b 52%, #334155 86%, #0c4a6e 100%);
+    }
+
+    .rain-frozen {
+      box-shadow: inset 0 0 38px rgba(125, 211, 252, 0.9), 0 0 22px rgba(56, 189, 248, 0.65) !important;
+      border-color: #38bdf8 !important;
+    }
+
+    .rain-streak {
+      position: absolute;
+      width: 2px;
+      height: 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,0.45));
+      border-radius: 999px;
+      pointer-events: none;
+      animation: rainFallBg 1.1s linear infinite;
+    }
+    @keyframes rainFallBg {
+      0% { transform: translateY(-30px); opacity: 0; }
+      20% { opacity: 0.7; }
+      100% { transform: translateY(440px); opacity: 0; }
+    }
+
+    .rain-water {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 44px;
+      background: linear-gradient(180deg, rgba(14, 165, 233, 0.85) 0%, rgba(3, 105, 161, 0.96) 100%);
+      border-top: 3px solid rgba(224, 242, 254, 0.85);
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    .raindrop {
+      position: absolute;
+      transform: translateX(-50%);
+      min-width: 78px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 3px solid #38bdf8;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.22);
+      cursor: pointer;
+      z-index: 10;
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .raindrop:hover {
+      transform: translateX(-50%) scale(1.06);
+    }
+    .raindrop-target {
+      border-color: #f59e0b !important;
+      box-shadow: 0 0 0 5px rgba(251, 191, 36, 0.45), 0 8px 20px rgba(15, 23, 42, 0.3) !important;
+      transform: translateX(-50%) scale(1.12) !important;
+      z-index: 20 !important;
+    }
+    .raindrop-danger {
+      border-color: #ef4444 !important;
+      animation: dangerPulse 0.45s infinite alternate;
+    }
+    @keyframes dangerPulse {
+      from { box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.45), 0 6px 14px rgba(239, 68, 68, 0.35); }
+      to { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0.65), 0 8px 20px rgba(239, 68, 68, 0.5); }
+    }
+    .raindrop-freeze {
+      background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
+      border-color: #0284c7;
+    }
+    .raindrop-bomb {
+      background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+      border-color: #d97706;
+    }
+    .raindrop-heal {
+      background: linear-gradient(180deg, #ffe4e6 0%, #fecdd3 100%);
+      border-color: #e11d48;
+    }
+
+    @keyframes splashPop {
+      0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(1.9); opacity: 0; }
+    }
+    .rain-splash {
+      position: absolute;
+      width: 64px;
+      height: 64px;
+      border-radius: 999px;
+      border: 4px solid #38bdf8;
+      pointer-events: none;
+      z-index: 25;
+      animation: splashPop 0.38s ease-out forwards;
+    }
+
     @keyframes gradeStamp {
       0% { transform: scale(2.2) rotate(-12deg); opacity: 0; }
       65% { transform: scale(0.92) rotate(3deg); opacity: 1; }
@@ -241,7 +357,7 @@
     <section id="screen-start" class="w-full space-y-5 animate-pop">
 
       <!-- Mode Selection Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <!-- 2P Head-to-Head -->
         <div class="bg-white/95 rounded-3xl p-5 sm:p-6 shadow-xl border-4 border-indigo-100 flex flex-col justify-between relative overflow-hidden">
           <div class="absolute -right-6 -top-6 w-28 h-28 bg-blue-100/70 rounded-full blur-xl pointer-events-none"></div>
@@ -327,6 +443,33 @@
 
           <button onclick="startGame('stage')" class="w-full py-3.5 rounded-2xl btn-3d btn-emerald text-white font-black text-base sm:text-lg tracking-wide flex items-center justify-center gap-2">
             🗺️ 스테이지 도전!
+          </button>
+        </div>
+
+        <!-- Phonics Rain (소나기) Mode -->
+        <div class="bg-white/95 rounded-3xl p-5 sm:p-6 shadow-xl border-4 border-sky-200 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -right-6 -top-6 w-28 h-28 bg-sky-100/80 rounded-full blur-xl pointer-events-none"></div>
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-black">NEW! 소나기 방어</span>
+              <span class="text-2xl">🌧️⚡</span>
+            </div>
+            <h2 class="text-2xl font-black text-slate-900 mb-1">파닉스 소나기</h2>
+            <p class="text-xs sm:text-sm text-slate-600 font-medium mb-3">
+              하늘에서 떨어지는 파닉스가 바닥에 닿기 전에<br/>
+              빠르게 소리를 맞춰 방어하세요!
+            </p>
+
+            <!-- Special Raindrops Guide -->
+            <div class="bg-sky-50/90 rounded-2xl p-3 border border-sky-200/80 mb-4 space-y-1 text-[11px] font-bold text-sky-900">
+              <div>❄️ 얼음 방울: 4초간 비 멈춤!</div>
+              <div>💣 번개 방울: 화면 파닉스 전체 제거!</div>
+              <div>❤️ 하트 방울: 생명 +1 회복!</div>
+            </div>
+          </div>
+
+          <button onclick="startGame('rain')" class="w-full py-3.5 rounded-2xl btn-3d btn-cyan text-white font-black text-base sm:text-lg tracking-wide flex items-center justify-center gap-2">
+            🌧️ 소나기 시작!
           </button>
         </div>
       </div>
@@ -421,7 +564,7 @@
 
         <!-- Center Round / Timer -->
         <div class="bg-white rounded-2xl p-2.5 sm:p-3 shadow-md border-2 border-indigo-100 text-center">
-          <div id="battle-mode-label" class="text-[11px] sm:text-xs font-black text-indigo-500">10문제 선착순</div>
+          <div id="battle-mode-label" class="text-[11px] sm:text-xs font-black text-indigo-500">10문제 대결</div>
           <div id="battle-status" class="font-en text-2xl sm:text-3xl font-black text-slate-800">1 / 10</div>
         </div>
 
@@ -566,6 +709,69 @@
       </div>
     </div>
 
+    <!-- ==================== 4.8. PHONICS RAIN (소나기) SCREEN ==================== -->
+    <section id="screen-rain" class="hidden w-full max-w-3xl mx-auto space-y-3">
+      <!-- Top HUD -->
+      <div class="grid grid-cols-4 gap-2 sm:gap-3">
+        <div class="bg-white rounded-2xl p-2.5 shadow-md border-2 border-sky-200 text-center">
+          <div class="text-[11px] font-bold text-slate-400">레벨</div>
+          <div id="rain-level" class="font-en text-xl sm:text-2xl font-black text-sky-600">LV.1</div>
+        </div>
+        <div class="bg-white rounded-2xl p-2.5 shadow-md border-2 border-amber-100 text-center">
+          <div class="text-[11px] font-bold text-slate-400">점수</div>
+          <div id="rain-score" class="font-en text-xl sm:text-2xl font-black text-amber-600">0</div>
+        </div>
+        <div id="rain-combo-box" class="bg-white rounded-2xl p-2.5 shadow-md border-2 border-indigo-100 text-center transition">
+          <div class="text-[11px] font-bold text-slate-400">콤보 / 제거</div>
+          <div id="rain-combo" class="font-en text-lg sm:text-2xl font-black text-indigo-600">0</div>
+        </div>
+        <div class="bg-white rounded-2xl p-2.5 shadow-md border-2 border-rose-100 text-center">
+          <div class="text-[11px] font-bold text-slate-400">생명</div>
+          <div id="rain-hearts" class="text-sm sm:text-base leading-tight mt-1 tracking-tighter">❤️❤️❤️❤️❤️</div>
+        </div>
+      </div>
+
+      <!-- Falling Sky Playfield -->
+      <div id="rain-field" class="relative w-full h-[320px] sm:h-[380px] rounded-3xl overflow-hidden border-4 border-sky-300 shadow-xl rain-sky-1 transition-all duration-700">
+        <!-- Decorative Cloud Header -->
+        <div class="absolute top-1.5 left-3 right-3 flex items-center justify-between pointer-events-none z-20">
+          <span id="rain-target-pill" class="px-3 py-1 rounded-full bg-slate-900/75 text-white text-xs sm:text-sm font-black backdrop-blur-sm shadow">
+            🎯 목표: 대기 중...
+          </span>
+          <span id="rain-freeze-badge" class="hidden px-3 py-1 rounded-full bg-sky-500 text-white text-xs sm:text-sm font-black shadow animate-pulse">
+            ❄️ 얼음 정지 4.0s
+          </span>
+        </div>
+
+        <!-- Center Event Toast (Level Up / Item Trigger) -->
+        <div id="rain-banner" class="hidden absolute top-14 left-1/2 -translate-x-1/2 z-30 px-4 py-1.5 rounded-2xl bg-slate-900/85 text-amber-300 font-black text-sm sm:text-base shadow-lg whitespace-nowrap pointer-events-none">
+        </div>
+
+        <!-- Background Rain Streaks Container -->
+        <div id="rain-bg-streaks" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+        <!-- Active Falling Drops Container -->
+        <div id="rain-drops-layer" class="absolute inset-0 z-10"></div>
+
+        <!-- Bottom Water Danger Zone -->
+        <div class="rain-water flex items-center justify-center">
+          <span id="rain-feedback" class="text-xs sm:text-sm font-black text-white drop-shadow px-3 truncate">
+            🌊 파닉스가 물에 빠지기 전에 아래 소리를 눌러 방어하세요!
+          </span>
+        </div>
+      </div>
+
+      <!-- 4 Answer Buttons Dock -->
+      <div id="rain-dock" class="bg-white/95 rounded-3xl p-3 sm:p-4 shadow-lg border-2 border-sky-200">
+        <div id="rain-choices" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+          <!-- Populated by JS -->
+        </div>
+        <p class="text-center text-[11px] sm:text-xs font-bold text-slate-500 mt-2">
+          💡 키보드 <kbd class="px-1.5 py-0.5 bg-slate-100 rounded border">1</kbd> <kbd class="px-1.5 py-0.5 bg-slate-100 rounded border">2</kbd> <kbd class="px-1.5 py-0.5 bg-slate-100 rounded border">3</kbd> <kbd class="px-1.5 py-0.5 bg-slate-100 rounded border">4</kbd> 정답 선택 · 떨어지는 방울을 직접 클릭하거나 <kbd class="px-1.5 py-0.5 bg-slate-100 rounded border">Space</kbd> 로 목표 변경!
+        </p>
+      </div>
+    </section>
+
     <!-- ==================== 5. RESULT SCREEN ==================== -->
     <section id="screen-result" class="hidden w-full max-w-3xl mx-auto space-y-5 animate-pop">
       <div class="bg-white/95 rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-indigo-200 text-center">
@@ -590,7 +796,7 @@
           <!-- Populated by JS -->
         </div>
 
-        <!-- 1P / Stage Nickname Save Form -->
+        <!-- 1P / Stage / Rain Nickname Save Form -->
         <div id="save-score-box" class="hidden bg-amber-50 rounded-2xl p-4 border-2 border-amber-200 mb-6 max-w-md mx-auto">
           <p class="text-sm font-black text-amber-900 mb-2">🏆 교실 랭킹 보드에 기록 남기기</p>
           <div class="flex gap-2">
@@ -802,206 +1008,205 @@
     function getScoreGrade(score, mode) {
       const thresholds = mode === 'stage'
         ? [16000, 12000, 8000, 4500]
-        : (mode === '2p' ? [1400, 1000, 700, 400] : [5500, 3800, 2200, 1100]);
+        : mode === 'rain'
+          ? [6000, 4000, 2400, 1200]
+          : (mode === '2p' ? [1400, 1000, 700, 400] : [5500, 3800, 2200, 1100]);
 
       if (score >= thresholds[0]) {
         return {
           letter: 'S+',
           title: '파닉스 전설!',
-          desc: '눈부신 스피드와 완벽한 정확도예요!',
-          cardClass: 'bg-gradient-to-br from-amber-100 via-yellow-50 to-orange-100 border-amber-400 text-amber-900',
-          badgeClass: 'bg-amber-400 text-amber-950'
+          desc: '최고의 스피드와 정확도! 완벽해요!',
+          cardClass: 'bg-gradient-to-r from-amber-100 via-yellow-50 to-orange-100 border-amber-400 text-amber-900',
+          badgeClass: 'bg-amber-400 text-white'
         };
-      }
-      if (score >= thresholds[1]) {
+      } else if (score >= thresholds[1]) {
         return {
           letter: 'S',
-          title: '파닉스 마스터!',
-          desc: '영어 소리를 척척 읽어내는 고수예요!',
-          cardClass: 'bg-gradient-to-br from-indigo-100 via-purple-50 to-fuchsia-100 border-indigo-400 text-indigo-900',
-          badgeClass: 'bg-indigo-500 text-white'
+          title: '파닉스 마스터',
+          desc: '대단한 실력이에요! 거의 완벽해요!',
+          cardClass: 'bg-gradient-to-r from-purple-100 via-fuchsia-50 to-indigo-100 border-purple-400 text-purple-900',
+          badgeClass: 'bg-purple-500 text-white'
         };
-      }
-      if (score >= thresholds[2]) {
+      } else if (score >= thresholds[2]) {
         return {
           letter: 'A',
-          title: '파닉스 에이스!',
-          desc: '아주 훌륭해요! 조금만 더 빠르게 도전해봐요!',
-          cardClass: 'bg-gradient-to-br from-emerald-100 via-teal-50 to-cyan-100 border-emerald-400 text-emerald-900',
-          badgeClass: 'bg-emerald-500 text-white'
-        };
-      }
-      if (score >= thresholds[3]) {
-        return {
-          letter: 'B',
-          title: '파닉스 탐험가!',
-          desc: '멋지게 성장하고 있어요! 한 번 더 도전!',
-          cardClass: 'bg-gradient-to-br from-sky-100 via-blue-50 to-indigo-50 border-sky-400 text-sky-900',
+          title: '파닉스 에이스',
+          desc: '아주 잘했어요! S등급까지 한 걸음!',
+          cardClass: 'bg-gradient-to-r from-sky-100 via-blue-50 to-cyan-100 border-sky-400 text-sky-900',
           badgeClass: 'bg-sky-500 text-white'
         };
+      } else if (score >= thresholds[3]) {
+        return {
+          letter: 'B',
+          title: '파닉스 탐험가',
+          desc: '좋아요! 조금만 더 연습하면 에이스!',
+          cardClass: 'bg-gradient-to-r from-emerald-100 via-teal-50 to-green-100 border-emerald-400 text-emerald-900',
+          badgeClass: 'bg-emerald-500 text-white'
+        };
+      } else {
+        return {
+          letter: 'C',
+          title: '파닉스 새싹',
+          desc: '좋은 시작이에요! 오답 노트를 보고 다시 도전해요!',
+          cardClass: 'bg-gradient-to-r from-slate-100 via-gray-50 to-zinc-100 border-slate-300 text-slate-800',
+          badgeClass: 'bg-slate-500 text-white'
+        };
       }
-      return {
-        letter: 'C',
-        title: '파닉스 새싹!',
-        desc: '오답 노트를 보며 소리 내어 연습해 봐요!',
-        cardClass: 'bg-gradient-to-br from-rose-50 via-orange-50 to-slate-100 border-rose-300 text-rose-900',
-        badgeClass: 'bg-rose-400 text-white'
-      };
     }
 
     /* =========================================================================
-       3. AUDIO ENGINE (Web Audio API SFX + Web Speech API TTS)
+       3. AUDIO ENGINE (Web Audio API SFX + SpeechSynthesis TTS)
        ========================================================================= */
     let audioCtx = null;
-    let sfxEnabled = true;
-    let ttsEnabled = true;
 
-    function getAudioCtx() {
+    function ensureAudioContext() {
       try {
         if (!audioCtx) {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (Ctx) audioCtx = new Ctx();
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) audioCtx = new AudioCtx();
         }
         if (audioCtx && audioCtx.state === 'suspended') {
           audioCtx.resume();
         }
       } catch (e) {
-        // AudioContext unavailable
+        // Ignore audio context restrictions
       }
-      return audioCtx;
     }
 
-    function playTone(freq, duration, type = 'sine', volume = 0.14, delay = 0) {
-      if (!sfxEnabled) return;
+    function playTone(freq, duration, type = 'sine', volume = 0.15, delay = 0) {
+      if (!state.sfxEnabled) return;
       try {
-        const ctx = getAudioCtx();
-        if (!ctx) return;
-        const now = ctx.currentTime + delay;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
+        ensureAudioContext();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        const start = audioCtx.currentTime + delay;
+
         osc.type = type;
-        osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(volume, now + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.frequency.setValueAtTime(freq, start);
+
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(volume, start + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+
         osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + duration + 0.02);
+        gain.connect(audioCtx.destination);
+
+        osc.start(start);
+        osc.stop(start + duration + 0.02);
       } catch (e) {
-        // Ignore audio errors
+        // Silent fail if audio blocked
       }
     }
 
     function playSound(kind) {
-      if (!sfxEnabled) return;
+      if (!state.sfxEnabled) return;
       switch (kind) {
-        case 'tick':
-          playTone(660, 0.09, 'triangle', 0.12);
-          break;
-        case 'go':
-          playTone(880, 0.12, 'triangle', 0.16, 0);
-          playTone(1174, 0.25, 'triangle', 0.18, 0.09);
-          break;
         case 'correct':
-          playTone(587.33, 0.1, 'sine', 0.16, 0);
-          playTone(880, 0.18, 'sine', 0.18, 0.07);
+          playTone(587.33, 0.09, 'triangle', 0.16, 0);
+          playTone(880, 0.14, 'triangle', 0.16, 0.07);
           break;
         case 'fever':
-          playTone(587.33, 0.09, 'triangle', 0.16, 0);
-          playTone(783.99, 0.09, 'triangle', 0.16, 0.06);
-          playTone(1174.66, 0.22, 'triangle', 0.18, 0.12);
+          playTone(659.25, 0.08, 'sine', 0.15, 0);
+          playTone(880, 0.08, 'sine', 0.16, 0.06);
+          playTone(1174.66, 0.16, 'triangle', 0.18, 0.12);
           break;
         case 'wrong':
-          playTone(220, 0.14, 'sawtooth', 0.12, 0);
-          playTone(170, 0.22, 'sawtooth', 0.12, 0.1);
+          playTone(220, 0.12, 'sawtooth', 0.12, 0);
+          playTone(175, 0.2, 'sawtooth', 0.12, 0.1);
+          break;
+        case 'tick':
+          playTone(520, 0.06, 'sine', 0.1, 0);
+          break;
+        case 'go':
+          playTone(783.99, 0.1, 'triangle', 0.17, 0);
+          playTone(1046.5, 0.22, 'triangle', 0.19, 0.08);
           break;
         case 'stageClear':
-          playTone(523.25, 0.12, 'triangle', 0.16, 0);
-          playTone(659.25, 0.12, 'triangle', 0.16, 0.1);
-          playTone(783.99, 0.12, 'triangle', 0.16, 0.2);
-          playTone(1046.5, 0.35, 'triangle', 0.2, 0.3);
+          playTone(523.25, 0.1, 'triangle', 0.16, 0);
+          playTone(659.25, 0.1, 'triangle', 0.16, 0.09);
+          playTone(783.99, 0.1, 'triangle', 0.16, 0.18);
+          playTone(1046.5, 0.28, 'triangle', 0.18, 0.27);
           break;
         case 'fanfare':
-          playTone(523.25, 0.13, 'triangle', 0.17, 0);
-          playTone(659.25, 0.13, 'triangle', 0.17, 0.1);
-          playTone(783.99, 0.13, 'triangle', 0.17, 0.2);
-          playTone(1046.5, 0.18, 'triangle', 0.2, 0.3);
-          playTone(1318.5, 0.42, 'triangle', 0.22, 0.45);
+          playTone(523.25, 0.11, 'triangle', 0.16, 0);
+          playTone(659.25, 0.11, 'triangle', 0.16, 0.1);
+          playTone(783.99, 0.11, 'triangle', 0.16, 0.2);
+          playTone(1046.5, 0.16, 'triangle', 0.18, 0.3);
+          playTone(783.99, 0.1, 'triangle', 0.15, 0.46);
+          playTone(1046.5, 0.4, 'triangle', 0.2, 0.56);
           break;
         case 'fail':
           playTone(392, 0.16, 'sawtooth', 0.11, 0);
           playTone(349.23, 0.16, 'sawtooth', 0.11, 0.15);
           playTone(293.66, 0.32, 'sawtooth', 0.12, 0.3);
           break;
+        case 'splash':
+          playTone(280, 0.08, 'sine', 0.14, 0);
+          playTone(160, 0.18, 'triangle', 0.14, 0.06);
+          break;
+        case 'item':
+          playTone(783.99, 0.09, 'sine', 0.16, 0);
+          playTone(1046.5, 0.09, 'sine', 0.17, 0.07);
+          playTone(1567.98, 0.22, 'triangle', 0.18, 0.14);
+          break;
       }
     }
 
     function speakWord(word) {
-      if (!ttsEnabled || !word) return;
+      if (!state.ttsEnabled || !word) return;
       try {
-        if (!('speechSynthesis' in window)) return;
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(word);
-        utter.lang = 'en-US';
-        utter.rate = 0.92;
-        utter.pitch = 1.05;
-        window.speechSynthesis.speak(utter);
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(word);
+          utter.lang = 'en-US';
+          utter.rate = 0.92;
+          utter.pitch = 1.02;
+          window.speechSynthesis.speak(utter);
+        }
       } catch (e) {
-        // Ignore TTS restrictions
+        // Ignore TTS errors in restricted iframes
       }
     }
 
-    function toggleSFX() {
-      sfxEnabled = !sfxEnabled;
-      document.getElementById('sfx-icon').textContent = sfxEnabled ? '🔊' : '🔇';
-      document.getElementById('sfx-label').textContent = sfxEnabled ? '효과음 ON' : '효과음 OFF';
-      if (sfxEnabled) playSound('tick');
-    }
-
-    function toggleTTS() {
-      ttsEnabled = !ttsEnabled;
-      document.getElementById('tts-icon').textContent = ttsEnabled ? '🗣️' : '🔕';
-      document.getElementById('tts-label').textContent = ttsEnabled ? '영어 발음 ON' : '영어 발음 OFF';
-      if (ttsEnabled) speakWord('ready');
-    }
-
     /* =========================================================================
-       4. GLOBAL GAME STATE
+       4. APPLICATION STATE
        ========================================================================= */
     const LEADERBOARD_KEY = 'phonics_speed_battle_lb_v2';
 
     const state = {
-      screen: 'start',          // 'start' | '1p' | '2p' | 'stage' | 'result'
-      mode: '2p',               // '1p' | '2p' | 'stage'
+      screen: 'start',          // 'start' | '1p' | '2p' | 'stage' | 'rain' | 'result'
+      mode: '2p',               // '1p' | '2p' | 'stage' | 'rain'
       selectedCats: new Set(CATEGORIES.map(c => c.id)),
       winCondition: '10',       // '10' | '15' | '60s'
+      ttsEnabled: true,
+      sfxEnabled: true,
+
       pool: [],
+      currentItem: null,
+      currentChoices: [],
+      correctIndex: 0,
+      questionShownAt: 0,
+      questionLocked: false,
       missedMap: new Map(),     // symbol -> item
 
-      // Shared timers
+      // Timers
+      mainInterval: null,
+      nextQuestionTimeout: null,
       countdownTimer: null,
-      nextQTimer: null,
-      mainTimer: null,
 
-      // Current question
-      currentItem: null,
-      currentChoices: [],       // array of 4 sound strings
-      correctIndex: 0,
-      questionStartTime: 0,
-      questionLocked: false,
-
-      // 1P State
+      // 1P Speed Challenge State
       p1Only: {
         timeLeft: 60,
         score: 0,
         combo: 0,
         maxCombo: 0,
-        correctCount: 0,
-        totalCount: 0
+        correct: 0,
+        attempts: 0
       },
 
-      // 2P State
+      // 2P Battle State
       p2Battle: {
         round: 1,
         maxRounds: 10,
@@ -1010,72 +1215,111 @@
         p2Score: 0,
         p1Wins: 0,
         p2Wins: 0,
-        p1LockedUntil: 0,
-        p2LockedUntil: 0,
+        p1LockUntil: 0,
+        p2LockUntil: 0,
         p1LockInterval: null,
         p2LockInterval: null
       },
 
       // Stage Adventure State
       stage: {
-        index: 0,               // 0..4
-        score: 0,
+        index: 0,
+        totalScore: 0,
         stageStartScore: 0,
-        combo: 0,
-        maxCombo: 0,
         correctInStage: 0,
         totalCorrect: 0,
         totalAttempts: 0,
+        combo: 0,
+        maxCombo: 0,
         hearts: 3,
         timeLeft: 55,
         clearedAll: false
       },
 
+      // Phonics Rain (소나기) State
+      rain: {
+        rafId: null,
+        drops: [],              // { id, item, choices, correctIndex, x, y, speed, special, el }
+        nextDropId: 1,
+        targetId: null,
+        score: 0,
+        combo: 0,
+        maxCombo: 0,
+        cleared: 0,
+        attempts: 0,
+        hearts: 5,
+        level: 1,
+        lastFrameTime: 0,
+        spawnAccum: 0,
+        freezeUntil: 0,
+        spawnedCount: 0,
+        wrongLockUntil: 0,
+        bannerTimer: null
+      },
+
       // Result metadata
       lastFinalScore: 0,
-      lastGradeLetter: 'C',
+      lastFinalGrade: 'C',
       scoreSaved: false
     };
 
     /* =========================================================================
-       5. INITIALIZATION & CATEGORY FILTER UI
+       5. INITIALIZATION & UI HELPERS
        ========================================================================= */
     function init() {
       renderCategoryGrid();
-      updateSelectedCount();
+      updateSelectedBadge();
       renderMiniLeaderboard();
-      initConfettiCanvas();
-      window.addEventListener('keydown', handleKeyDown);
+      setupConfettiCanvas();
+      window.addEventListener('keydown', handleKeydown);
+      window.addEventListener('resize', resizeConfettiCanvas);
     }
 
     function getCategoryLabel(catId) {
       const found = CATEGORIES.find(c => c.id === catId);
-      return found ? found.label : '';
+      return found ? found.label : '파닉스';
+    }
+
+    function toggleTTS() {
+      state.ttsEnabled = !state.ttsEnabled;
+      document.getElementById('tts-icon').textContent = state.ttsEnabled ? '🗣️' : '🔇';
+      document.getElementById('tts-label').textContent = state.ttsEnabled ? '영어 발음 ON' : '영어 발음 OFF';
+      playSound('tick');
+    }
+
+    function toggleSFX() {
+      state.sfxEnabled = !state.sfxEnabled;
+      document.getElementById('sfx-icon').textContent = state.sfxEnabled ? '🔊' : '🔕';
+      document.getElementById('sfx-label').textContent = state.sfxEnabled ? '효과음 ON' : '효과음 OFF';
+      if (state.sfxEnabled) playSound('tick');
+    }
+
+    function selectWinCondition(cond) {
+      state.winCondition = cond;
+      document.querySelectorAll('.cond-btn').forEach(btn => {
+        const active = btn.dataset.cond === cond;
+        btn.className = active
+          ? 'cond-btn py-2 px-1.5 rounded-xl text-xs font-bold border-2 border-indigo-500 bg-indigo-50 text-indigo-700 transition'
+          : 'cond-btn py-2 px-1.5 rounded-xl text-xs font-bold border-2 border-slate-200 bg-white text-slate-600 hover:border-indigo-300 transition';
+      });
+      playSound('tick');
     }
 
     function renderCategoryGrid() {
       const grid = document.getElementById('category-grid');
       grid.innerHTML = '';
-
       CATEGORIES.forEach(cat => {
-        const count = PHONICS_DATA.filter(item => item.cat === cat.id).length;
+        const count = PHONICS_DATA.filter(i => i.cat === cat.id).length;
         const checked = state.selectedCats.has(cat.id);
-
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.onclick = () => toggleCategory(cat.id);
         btn.className = checked
-          ? 'p-2.5 rounded-2xl border-2 border-indigo-500 bg-indigo-50/90 text-left flex items-center justify-between gap-2 transition shadow-sm'
-          : 'p-2.5 rounded-2xl border-2 border-slate-200 bg-white text-left flex items-center justify-between gap-2 transition hover:border-indigo-300';
-
+          ? 'p-2.5 rounded-2xl border-2 border-indigo-400 bg-indigo-50 text-indigo-900 font-bold text-xs sm:text-sm flex items-center justify-between gap-1.5 shadow-sm transition text-left'
+          : 'p-2.5 rounded-2xl border-2 border-slate-200 bg-white text-slate-500 hover:border-slate-300 font-bold text-xs sm:text-sm flex items-center justify-between gap-1.5 transition text-left';
         btn.innerHTML = `
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="w-5 h-5 rounded-md flex items-center justify-center text-xs font-black shrink-0 ${checked ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-400'}">
-              ${checked ? '✓' : ''}
-            </span>
-            <span class="text-xs sm:text-sm font-bold truncate ${checked ? 'text-indigo-950' : 'text-slate-600'}">${cat.label}</span>
-          </div>
-          <span class="text-[11px] font-black px-1.5 py-0.5 rounded-md shrink-0 ${checked ? 'bg-indigo-200/70 text-indigo-800' : 'bg-slate-100 text-slate-500'}">${count}</span>
+          <span class="truncate">${checked ? '☑️' : '⬜'} ${cat.label}</span>
+          <span class="px-1.5 py-0.5 rounded-lg text-[11px] font-black shrink-0 ${checked ? 'bg-indigo-200/80 text-indigo-800' : 'bg-slate-100 text-slate-500'}">${count}</span>
         `;
         grid.appendChild(btn);
       });
@@ -1089,7 +1333,7 @@
       }
       document.getElementById('filter-warning').classList.add('hidden');
       renderCategoryGrid();
-      updateSelectedCount();
+      updateSelectedBadge();
       playSound('tick');
     }
 
@@ -1106,11 +1350,11 @@
       }
       document.getElementById('filter-warning').classList.add('hidden');
       renderCategoryGrid();
-      updateSelectedCount();
+      updateSelectedBadge();
       playSound('tick');
     }
 
-    function updateSelectedCount() {
+    function updateSelectedBadge() {
       const count = PHONICS_DATA.filter(i => state.selectedCats.has(i.cat)).length;
       const badge = document.getElementById('selected-count-badge');
       badge.textContent = `${count}개 선택됨`;
@@ -1119,32 +1363,18 @@
         : 'px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-black';
     }
 
-    function selectWinCondition(cond) {
-      state.winCondition = cond;
-      document.querySelectorAll('.cond-btn').forEach(btn => {
-        const active = btn.dataset.cond === cond;
-        btn.className = active
-          ? 'cond-btn py-2 px-1.5 rounded-xl text-xs font-bold border-2 border-indigo-500 bg-indigo-50 text-indigo-700 transition'
-          : 'cond-btn py-2 px-1.5 rounded-xl text-xs font-bold border-2 border-slate-200 bg-white text-slate-600 hover:border-indigo-300 transition';
-      });
-      playSound('tick');
-    }
-
-    /* =========================================================================
-       6. NAVIGATION & TIMER CLEANUP
-       ========================================================================= */
     function clearAllTimers() {
+      if (state.mainInterval) {
+        clearInterval(state.mainInterval);
+        state.mainInterval = null;
+      }
+      if (state.nextQuestionTimeout) {
+        clearTimeout(state.nextQuestionTimeout);
+        state.nextQuestionTimeout = null;
+      }
       if (state.countdownTimer) {
         clearInterval(state.countdownTimer);
         state.countdownTimer = null;
-      }
-      if (state.nextQTimer) {
-        clearTimeout(state.nextQTimer);
-        state.nextQTimer = null;
-      }
-      if (state.mainTimer) {
-        clearInterval(state.mainTimer);
-        state.mainTimer = null;
       }
       if (state.p2Battle.p1LockInterval) {
         clearInterval(state.p2Battle.p1LockInterval);
@@ -1154,39 +1384,69 @@
         clearInterval(state.p2Battle.p2LockInterval);
         state.p2Battle.p2LockInterval = null;
       }
+      if (state.rain.rafId) {
+        cancelAnimationFrame(state.rain.rafId);
+        state.rain.rafId = null;
+      }
+      if (state.rain.bannerTimer) {
+        clearTimeout(state.rain.bannerTimer);
+        state.rain.bannerTimer = null;
+      }
       document.getElementById('countdown-overlay').classList.add('hidden');
       document.getElementById('stage-clear-overlay').classList.add('hidden');
     }
 
     function showScreen(screenId) {
-      ['screen-start', 'screen-1p', 'screen-2p', 'screen-stage', 'screen-result'].forEach(id => {
+      ['screen-start', 'screen-1p', 'screen-2p', 'screen-stage', 'screen-rain', 'screen-result'].forEach(id => {
         document.getElementById(id).classList.add('hidden');
       });
       document.getElementById(screenId).classList.remove('hidden');
 
+      const map = {
+        'screen-start': 'start',
+        'screen-1p': '1p',
+        'screen-2p': '2p',
+        'screen-stage': 'stage',
+        'screen-rain': 'rain',
+        'screen-result': 'result'
+      };
+      state.screen = map[screenId] || 'start';
+
       const homeBtn = document.getElementById('btn-home');
-      if (screenId === 'screen-start') {
+      if (state.screen === 'start') {
         homeBtn.classList.add('hidden');
       } else {
         homeBtn.classList.remove('hidden');
       }
-      state.screen = screenId.replace('screen-', '');
     }
 
     function goHome() {
       clearAllTimers();
-      stopConfetti();
-      try {
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      } catch (e) {}
       renderMiniLeaderboard();
       showScreen('screen-start');
     }
 
+    function spawnFloatingScore(text, x, y, colorClass = 'text-emerald-500') {
+      const el = document.createElement('div');
+      el.className = `floating-score font-en text-2xl sm:text-3xl ${colorClass}`;
+      el.textContent = text;
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 900);
+    }
+
+    function recordMissed(item) {
+      if (!item) return;
+      if (!state.missedMap.has(item.symbol)) {
+        state.missedMap.set(item.symbol, item);
+      }
+    }
+
     /* =========================================================================
-       7. QUESTION GENERATION (Guaranteed Unique Distractors)
+       6. QUESTION GENERATOR (Guaranteed Unique Distractor Sounds)
        ========================================================================= */
-    function shuffle(arr) {
+    function shuffleArray(arr) {
       const copy = [...arr];
       for (let i = copy.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -1198,69 +1458,52 @@
     function pickQuestion(pool, lastSymbol) {
       let candidates = pool;
       if (pool.length > 1 && lastSymbol) {
-        candidates = pool.filter(item => item.symbol !== lastSymbol);
+        candidates = pool.filter(i => i.symbol !== lastSymbol);
       }
       const item = candidates[Math.floor(Math.random() * candidates.length)];
 
-      // Build 3 unique distractor sounds: prefer same pool first, then fallback to full PHONICS_DATA
-      const usedSounds = new Set([item.sound]);
+      // Build distractors with unique sound texts (e.g., er/ir/ur share '어ㄹ')
+      const sameCatSounds = new Set();
+      const allSounds = new Set();
+      PHONICS_DATA.forEach(entry => {
+        if (entry.sound !== item.sound) {
+          allSounds.add(entry.sound);
+          if (entry.cat === item.cat) sameCatSounds.add(entry.sound);
+        }
+      });
+
       const distractors = [];
+      const shuffledSame = shuffleArray(Array.from(sameCatSounds));
+      const shuffledAll = shuffleArray(Array.from(allSounds));
 
-      const poolCandidates = shuffle(pool);
-      for (const p of poolCandidates) {
+      // Mix 1-2 from same category for good challenge, fill remaining from all
+      for (const s of shuffledSame) {
+        if (distractors.length < 2) distractors.push(s);
+      }
+      for (const s of shuffledAll) {
         if (distractors.length >= 3) break;
-        if (!usedSounds.has(p.sound)) {
-          usedSounds.add(p.sound);
-          distractors.push(p.sound);
-        }
+        if (!distractors.includes(s)) distractors.push(s);
       }
 
-      if (distractors.length < 3) {
-        const globalCandidates = shuffle(PHONICS_DATA);
-        for (const g of globalCandidates) {
-          if (distractors.length >= 3) break;
-          if (!usedSounds.has(g.sound)) {
-            usedSounds.add(g.sound);
-            distractors.push(g.sound);
-          }
-        }
-      }
-
-      const choices = shuffle([item.sound, ...distractors]);
+      const choices = shuffleArray([item.sound, ...distractors]);
       const correctIndex = choices.indexOf(item.sound);
+
       return { item, choices, correctIndex };
     }
 
-    function recordMissed(item) {
-      if (item && !state.missedMap.has(item.symbol)) {
-        state.missedMap.set(item.symbol, item);
-      }
-    }
-
-    function spawnFloatingScore(text, x, y, colorClass = 'text-amber-500') {
-      const el = document.createElement('div');
-      el.className = `floating-score font-en text-2xl sm:text-3xl ${colorClass}`;
-      el.textContent = text;
-      el.style.left = `${x}px`;
-      el.style.top = `${y}px`;
-      document.body.appendChild(el);
-      setTimeout(() => el.remove(), 860);
-    }
-
     /* =========================================================================
-       8. START GAME & COUNTDOWN
+       7. GAME LAUNCH & COUNTDOWN
        ========================================================================= */
     function startGame(mode) {
-      getAudioCtx();
+      ensureAudioContext();
       clearAllTimers();
-      stopConfetti();
 
       state.mode = mode;
       state.missedMap.clear();
       state.currentItem = null;
       state.scoreSaved = false;
 
-      if (mode === '1p' || mode === '2p') {
+      if (mode === '1p' || mode === '2p' || mode === 'rain') {
         const pool = PHONICS_DATA.filter(i => state.selectedCats.has(i.cat));
         if (pool.length === 0) {
           const warn = document.getElementById('filter-warning');
@@ -1277,8 +1520,8 @@
           score: 0,
           combo: 0,
           maxCombo: 0,
-          correctCount: 0,
-          totalCount: 0
+          correct: 0,
+          attempts: 0
         };
         update1PHUD();
         showScreen('screen-1p');
@@ -1287,17 +1530,17 @@
           start1PTimer();
         });
       } else if (mode === '2p') {
-        const isTimed = state.winCondition === '60s';
+        const maxRounds = state.winCondition === '15' ? 15 : 10;
         state.p2Battle = {
           round: 1,
-          maxRounds: isTimed ? 999 : parseInt(state.winCondition, 10),
+          maxRounds,
           timeLeft: 60,
           p1Score: 0,
           p2Score: 0,
           p1Wins: 0,
           p2Wins: 0,
-          p1LockedUntil: 0,
-          p2LockedUntil: 0,
+          p1LockUntil: 0,
+          p2LockUntil: 0,
           p1LockInterval: null,
           p2LockInterval: null
         };
@@ -1307,52 +1550,56 @@
         showScreen('screen-2p');
         runCountdown(() => {
           loadNext2PQuestion();
-          if (isTimed) start2PTimer();
+          if (state.winCondition === '60s') {
+            start2PTimer();
+          }
         });
       } else if (mode === 'stage') {
         state.stage = {
           index: 0,
-          score: 0,
+          totalScore: 0,
           stageStartScore: 0,
-          combo: 0,
-          maxCombo: 0,
           correctInStage: 0,
           totalCorrect: 0,
           totalAttempts: 0,
+          combo: 0,
+          maxCombo: 0,
           hearts: 3,
           timeLeft: STAGE_CONFIG[0].timeLimit,
           clearedAll: false
         };
         beginStage(0);
+      } else if (mode === 'rain') {
+        initRainGame();
       }
     }
 
     function runCountdown(onComplete) {
       const overlay = document.getElementById('countdown-overlay');
       const textEl = document.getElementById('countdown-text');
-      let count = 3;
+      const steps = ['3', '2', '1', 'GO!'];
+      let idx = 0;
 
       overlay.classList.remove('hidden');
-      textEl.textContent = count;
-      textEl.classList.remove('animate-pop');
-      void textEl.offsetWidth;
-      textEl.classList.add('animate-pop');
-      playSound('tick');
-
-      state.countdownTimer = setInterval(() => {
-        count--;
-        if (count > 0) {
-          textEl.textContent = count;
-          textEl.classList.remove('animate-pop');
-          void textEl.offsetWidth;
-          textEl.classList.add('animate-pop');
-          playSound('tick');
-        } else if (count === 0) {
-          textEl.textContent = 'GO!';
-          textEl.classList.remove('animate-pop');
-          void textEl.offsetWidth;
-          textEl.classList.add('animate-pop');
+      const showStep = () => {
+        textEl.textContent = steps[idx];
+        textEl.classList.remove('animate-pop');
+        void textEl.offsetWidth;
+        textEl.classList.add('animate-pop');
+        if (steps[idx] === 'GO!') {
+          textEl.className = 'font-en text-8xl sm:text-9xl font-black text-amber-300 drop-shadow-[0_8px_20px_rgba(0,0,0,0.4)] animate-pop';
           playSound('go');
+        } else {
+          textEl.className = 'font-en text-8xl sm:text-9xl font-black text-white drop-shadow-[0_8px_20px_rgba(0,0,0,0.4)] animate-pop';
+          playSound('tick');
+        }
+      };
+
+      showStep();
+      state.countdownTimer = setInterval(() => {
+        idx++;
+        if (idx < steps.length) {
+          showStep();
         } else {
           clearInterval(state.countdownTimer);
           state.countdownTimer = null;
@@ -1362,45 +1609,38 @@
       }, 650);
     }
 
-    function restartSameMode() {
-      startGame(state.mode);
-    }
-
     /* =========================================================================
-       9. 1P SPEED CHALLENGE LOGIC
+       8. 1P SPEED CHALLENGE MODE
        ========================================================================= */
     function update1PHUD() {
       const p = state.p1Only;
-      document.getElementById('p1-only-timer').textContent = Math.max(0, Math.ceil(p.timeLeft));
+      document.getElementById('p1-only-timer').textContent = Math.ceil(p.timeLeft);
       document.getElementById('p1-only-score').textContent = p.score.toLocaleString();
+      document.getElementById('p1-only-timebar').style.width = `${Math.max(0, (p.timeLeft / 60) * 100)}%`;
 
       const comboEl = document.getElementById('p1-only-combo');
       const comboBox = document.getElementById('p1-only-combo-box');
       if (p.combo >= 10) {
         comboEl.textContent = `${p.combo} 🔥`;
         comboBox.classList.add('fever-glow');
+      } else if (p.combo >= 5) {
+        comboEl.textContent = `${p.combo} ⚡2x`;
+        comboBox.classList.remove('fever-glow');
       } else if (p.combo >= 3) {
-        comboEl.textContent = `${p.combo} ⚡`;
+        comboEl.textContent = `${p.combo} ✨`;
         comboBox.classList.remove('fever-glow');
       } else {
         comboEl.textContent = p.combo;
         comboBox.classList.remove('fever-glow');
       }
-
-      const pct = Math.max(0, (p.timeLeft / 60) * 100);
-      document.getElementById('p1-only-timebar').style.width = `${pct}%`;
     }
 
     function start1PTimer() {
-      const startTime = Date.now();
-      const totalDuration = 60;
-      state.mainTimer = setInterval(() => {
-        const elapsed = (Date.now() - startTime) / 1000;
-        state.p1Only.timeLeft = Math.max(0, totalDuration - elapsed);
+      if (state.mainInterval) clearInterval(state.mainInterval);
+      state.mainInterval = setInterval(() => {
+        state.p1Only.timeLeft = Math.max(0, state.p1Only.timeLeft - 0.1);
         update1PHUD();
         if (state.p1Only.timeLeft <= 0) {
-          clearInterval(state.mainTimer);
-          state.mainTimer = null;
           finish1PGame();
         }
       }, 100);
@@ -1412,7 +1652,7 @@
       state.currentItem = q.item;
       state.currentChoices = q.choices;
       state.correctIndex = q.correctIndex;
-      state.questionStartTime = Date.now();
+      state.questionShownAt = Date.now();
       state.questionLocked = false;
 
       document.getElementById('p1-only-cat').textContent = getCategoryLabel(q.item.cat);
@@ -1421,7 +1661,6 @@
       symEl.classList.remove('animate-pop');
       void symEl.offsetWidth;
       symEl.classList.add('animate-pop');
-
       document.getElementById('p1-only-feedback').textContent = '';
 
       const container = document.getElementById('p1-only-choices');
@@ -1434,87 +1673,81 @@
         btn.innerHTML = `
           <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 font-en text-sm font-black flex items-center justify-center shrink-0">${idx + 1}</span>
           <span class="flex-1 text-center">${sound}</span>
-          <span class="w-7 shrink-0"></span>
         `;
         container.appendChild(btn);
       });
     }
 
     function handle1PAnswer(idx, btnEl) {
-      if (state.questionLocked || state.screen !== '1p') return;
-      state.questionLocked = true;
-      state.p1Only.totalCount++;
-
+      if (state.screen !== '1p' || state.questionLocked) return;
+      const p = state.p1Only;
       const buttons = document.querySelectorAll('#p1-only-choices button');
       const card = document.getElementById('p1-only-card');
-      const fb = document.getElementById('p1-only-feedback');
-      const item = state.currentItem;
+      p.attempts++;
 
       if (idx === state.correctIndex) {
-        state.p1Only.correctCount++;
-        state.p1Only.combo++;
-        if (state.p1Only.combo > state.p1Only.maxCombo) {
-          state.p1Only.maxCombo = state.p1Only.combo;
-        }
+        state.questionLocked = true;
+        p.correct++;
+        p.combo++;
+        if (p.combo > p.maxCombo) p.maxCombo = p.combo;
 
-        const reactionSec = (Date.now() - state.questionStartTime) / 1000;
-        const speedBonus = Math.max(0, Math.round((3.0 - reactionSec) * 35));
-        const mult = state.p1Only.combo >= 10 ? 3 : (state.p1Only.combo >= 5 ? 2 : (state.p1Only.combo >= 3 ? 1.5 : 1));
-        const points = Math.round((100 + speedBonus) * mult);
-        state.p1Only.score += points;
+        const elapsed = (Date.now() - state.questionShownAt) / 1000;
+        const speedBonus = Math.max(0, Math.round((3.0 - elapsed) * 30));
+        const mult = p.combo >= 10 ? 3 : (p.combo >= 5 ? 2 : (p.combo >= 3 ? 1.5 : 1));
+        const pts = Math.round((100 + speedBonus) * mult);
+        p.score += pts;
 
-        buttons[idx].classList.add('choice-correct');
-        fb.className = 'h-8 flex items-center justify-center text-base sm:text-lg font-black text-emerald-600';
-        fb.textContent = `⭕ 정답! 예: ${item.example} (+${points}점)`;
-
-        playSound(state.p1Only.combo >= 5 ? 'fever' : 'correct');
-        speakWord(item.speak);
+        if (buttons[idx]) buttons[idx].classList.add('choice-correct');
+        document.getElementById('p1-only-feedback').textContent = `⭕ 예: ${state.currentItem.example} (+${pts}점)`;
+        speakWord(state.currentItem.speak);
+        playSound(p.combo >= 5 ? 'fever' : 'correct');
 
         if (btnEl) {
           const rect = btnEl.getBoundingClientRect();
-          spawnFloatingScore(`+${points}`, rect.left + rect.width / 2, rect.top, mult >= 2 ? 'text-amber-500' : 'text-emerald-500');
+          spawnFloatingScore(`+${pts}`, rect.left + rect.width / 2, rect.top, mult >= 2 ? 'text-amber-500' : 'text-emerald-500');
         }
-      } else {
-        state.p1Only.combo = 0;
-        recordMissed(item);
+        update1PHUD();
 
-        buttons[idx].classList.add('choice-wrong');
-        buttons[state.correctIndex].classList.add('choice-correct');
+        state.nextQuestionTimeout = setTimeout(() => {
+          if (state.screen === '1p' && state.p1Only.timeLeft > 0) {
+            loadNext1PQuestion();
+          }
+        }, 420);
+      } else {
+        p.combo = 0;
+        recordMissed(state.currentItem);
+        if (buttons[idx]) buttons[idx].classList.add('choice-wrong');
         card.classList.remove('animate-shake');
         void card.offsetWidth;
         card.classList.add('animate-shake');
-
-        fb.className = 'h-8 flex items-center justify-center text-base sm:text-lg font-black text-rose-600';
-        fb.textContent = `❌ 정답은 [${item.sound}] · 예: ${item.example}`;
+        document.getElementById('p1-only-feedback').textContent = '❌ 다시 한번 생각해 보세요!';
         playSound('wrong');
-      }
+        update1PHUD();
 
-      update1PHUD();
-      state.nextQTimer = setTimeout(() => {
-        if (state.screen === '1p' && state.p1Only.timeLeft > 0) {
-          loadNext1PQuestion();
-        }
-      }, idx === state.correctIndex ? 480 : 900);
+        setTimeout(() => {
+          if (buttons[idx]) buttons[idx].classList.remove('choice-wrong');
+        }, 380);
+      }
     }
 
     function finish1PGame() {
       clearAllTimers();
       const p = state.p1Only;
-      const acc = p.totalCount > 0 ? Math.round((p.correctCount / p.totalCount) * 100) : 0;
+      const acc = p.attempts > 0 ? Math.round((p.correct / p.attempts) * 100) : 0;
 
       showResultScreen({
-        trophy: '🚀',
+        trophy: '🚀🏆',
         title: '1인 챌린지 종료!',
-        subtitle: `60초 동안 총 ${p.correctCount}개의 파닉스를 정확히 맞혔어요!`,
+        subtitle: `60초 동안 총 ${p.correct}문제를 맞혔어요!`,
         scoreForGrade: p.score,
         gradeMode: '1p',
         allowSave: true,
         showRetryStage: false,
-        restartLabel: '🔄 다시 도전하기',
+        restartLabel: '🚀 1인 챌린지 다시 도전!',
         stats: [
           { label: '최종 점수', value: `${p.score.toLocaleString()}점`, color: 'text-amber-600' },
-          { label: '정확도', value: `${acc}% (${p.correctCount}/${p.totalCount})`, color: 'text-emerald-600' },
-          { label: '최대 콤보', value: `${p.maxCombo} 콤보`, color: 'text-rose-500' }
+          { label: '정답 수 / 정확도', value: `${p.correct}개 (${acc}%)`, color: 'text-indigo-600' },
+          { label: '최대 콤보', value: `${p.maxCombo}콤보`, color: 'text-rose-500' }
         ]
       });
       playSound('fanfare');
@@ -1522,7 +1755,7 @@
     }
 
     /* =========================================================================
-       10. 2P REALTIME BATTLE LOGIC
+       9. 2P REAL-TIME BATTLE MODE
        ========================================================================= */
     function update2PHUD() {
       const b = state.p2Battle;
@@ -1531,38 +1764,44 @@
       document.getElementById('p1-wins').textContent = `${b.p1Wins}승`;
       document.getElementById('p2-wins').textContent = `${b.p2Wins}승`;
 
-      const labelEl = document.getElementById('battle-mode-label');
-      const statusEl = document.getElementById('battle-status');
       if (state.winCondition === '60s') {
-        labelEl.textContent = '60초 타임어택';
-        statusEl.textContent = `${Math.max(0, Math.ceil(b.timeLeft))}초`;
+        document.getElementById('battle-mode-label').textContent = '60초 스피드전';
+        document.getElementById('battle-status').textContent = `${Math.ceil(b.timeLeft)}s`;
       } else {
-        labelEl.textContent = `${b.maxRounds}문제 선착순`;
-        statusEl.textContent = `${Math.min(b.round, b.maxRounds)} / ${b.maxRounds}`;
+        document.getElementById('battle-mode-label').textContent = `${b.maxRounds}문제 대결`;
+        document.getElementById('battle-status').textContent = `${Math.min(b.round, b.maxRounds)} / ${b.maxRounds}`;
       }
     }
 
     function start2PTimer() {
-      const startTime = Date.now();
-      state.mainTimer = setInterval(() => {
-        const elapsed = (Date.now() - startTime) / 1000;
-        state.p2Battle.timeLeft = Math.max(0, 60 - elapsed);
+      if (state.mainInterval) clearInterval(state.mainInterval);
+      state.mainInterval = setInterval(() => {
+        state.p2Battle.timeLeft = Math.max(0, state.p2Battle.timeLeft - 0.1);
         update2PHUD();
         if (state.p2Battle.timeLeft <= 0) {
-          clearInterval(state.mainTimer);
-          state.mainTimer = null;
           finish2PGame();
         }
       }, 100);
     }
 
+    function clear2PLockouts() {
+      const b = state.p2Battle;
+      b.p1LockUntil = 0;
+      b.p2LockUntil = 0;
+      if (b.p1LockInterval) { clearInterval(b.p1LockInterval); b.p1LockInterval = null; }
+      if (b.p2LockInterval) { clearInterval(b.p2LockInterval); b.p2LockInterval = null; }
+      document.getElementById('p1-lockout').classList.add('hidden');
+      document.getElementById('p2-lockout').classList.add('hidden');
+    }
+
     function loadNext2PQuestion() {
+      clear2PLockouts();
       const lastSym = state.currentItem ? state.currentItem.symbol : null;
       const q = pickQuestion(state.pool, lastSym);
       state.currentItem = q.item;
       state.currentChoices = q.choices;
       state.correctIndex = q.correctIndex;
-      state.questionStartTime = Date.now();
+      state.questionShownAt = Date.now();
       state.questionLocked = false;
 
       document.getElementById('battle-cat').textContent = getCategoryLabel(q.item.cat);
@@ -1571,19 +1810,16 @@
       symEl.classList.remove('animate-pop');
       void symEl.offsetWidth;
       symEl.classList.add('animate-pop');
-
       document.getElementById('battle-feedback').textContent = '';
 
       const p1Keys = ['Q', 'W', 'E', 'R'];
       const p2Keys = ['U', 'I', 'O', 'P'];
-
-      const p1Container = document.getElementById('p1-choices');
-      const p2Container = document.getElementById('p2-choices');
-      p1Container.innerHTML = '';
-      p2Container.innerHTML = '';
+      const p1Box = document.getElementById('p1-choices');
+      const p2Box = document.getElementById('p2-choices');
+      p1Box.innerHTML = '';
+      p2Box.innerHTML = '';
 
       q.choices.forEach((sound, idx) => {
-        // Blue Team Button
         const b1 = document.createElement('button');
         b1.type = 'button';
         b1.className = 'choice-btn p1-btn rounded-2xl p-3.5 sm:p-4 text-lg sm:text-xl font-black text-slate-800 flex items-center justify-between gap-1.5';
@@ -1592,9 +1828,8 @@
           <span class="w-6 h-6 rounded-lg bg-blue-100 text-blue-700 font-en text-xs font-black flex items-center justify-center shrink-0">${p1Keys[idx]}</span>
           <span class="flex-1 text-center">${sound}</span>
         `;
-        p1Container.appendChild(b1);
+        p1Box.appendChild(b1);
 
-        // Red Team Button
         const b2 = document.createElement('button');
         b2.type = 'button';
         b2.className = 'choice-btn p2-btn rounded-2xl p-3.5 sm:p-4 text-lg sm:text-xl font-black text-slate-800 flex items-center justify-between gap-1.5';
@@ -1603,63 +1838,61 @@
           <span class="w-6 h-6 rounded-lg bg-rose-100 text-rose-700 font-en text-xs font-black flex items-center justify-center shrink-0">${p2Keys[idx]}</span>
           <span class="flex-1 text-center">${sound}</span>
         `;
-        p2Container.appendChild(b2);
+        p2Box.appendChild(b2);
       });
     }
 
-    function apply2PLockout(player) {
+    function apply2PLockout(playerNum) {
       const b = state.p2Battle;
       const now = Date.now();
-      const durationMs = 1500;
-      const overlay = document.getElementById(player === 1 ? 'p1-lockout' : 'p2-lockout');
-      const timerText = document.getElementById(player === 1 ? 'p1-lock-timer' : 'p2-lock-timer');
+      const duration = 1500;
+      const overlay = document.getElementById(playerNum === 1 ? 'p1-lockout' : 'p2-lockout');
+      const timerEl = document.getElementById(playerNum === 1 ? 'p1-lock-timer' : 'p2-lock-timer');
 
-      if (player === 1) {
-        b.p1LockedUntil = now + durationMs;
+      if (playerNum === 1) {
+        b.p1LockUntil = now + duration;
         if (b.p1LockInterval) clearInterval(b.p1LockInterval);
       } else {
-        b.p2LockedUntil = now + durationMs;
+        b.p2LockUntil = now + duration;
         if (b.p2LockInterval) clearInterval(b.p2LockInterval);
       }
 
       overlay.classList.remove('hidden');
-      timerText.textContent = '1.5s';
+      timerEl.textContent = '1.5s';
 
-      const intervalId = setInterval(() => {
-        const rem = ((player === 1 ? b.p1LockedUntil : b.p2LockedUntil) - Date.now()) / 1000;
+      const interval = setInterval(() => {
+        const rem = (playerNum === 1 ? b.p1LockUntil : b.p2LockUntil) - Date.now();
         if (rem <= 0) {
-          clearInterval(intervalId);
-          overlay.classList.add('hidden');
-          if (player === 1) b.p1LockInterval = null;
+          clearInterval(interval);
+          if (playerNum === 1) b.p1LockInterval = null;
           else b.p2LockInterval = null;
+          overlay.classList.add('hidden');
         } else {
-          timerText.textContent = `${rem.toFixed(1)}s`;
+          timerEl.textContent = `${(rem / 1000).toFixed(1)}s`;
         }
       }, 100);
 
-      if (player === 1) b.p1LockInterval = intervalId;
-      else b.p2LockInterval = intervalId;
+      if (playerNum === 1) b.p1LockInterval = interval;
+      else b.p2LockInterval = interval;
     }
 
-    function handle2PAnswer(player, idx, btnEl) {
-      if (state.questionLocked || state.screen !== '2p') return;
+    function handle2PAnswer(playerNum, idx, btnEl) {
+      if (state.screen !== '2p' || state.questionLocked) return;
       const b = state.p2Battle;
       const now = Date.now();
+      if (playerNum === 1 && now < b.p1LockUntil) return;
+      if (playerNum === 2 && now < b.p2LockUntil) return;
 
-      if (player === 1 && now < b.p1LockedUntil) return;
-      if (player === 2 && now < b.p2LockedUntil) return;
-
-      const pButtons = document.querySelectorAll(player === 1 ? '#p1-choices button' : '#p2-choices button');
-      const fb = document.getElementById('battle-feedback');
-      const item = state.currentItem;
+      const selector = playerNum === 1 ? '#p1-choices button' : '#p2-choices button';
+      const buttons = document.querySelectorAll(selector);
 
       if (idx === state.correctIndex) {
         state.questionLocked = true;
-        const reactionSec = (now - state.questionStartTime) / 1000;
-        const speedBonus = Math.max(0, Math.round((3.5 - reactionSec) * 20));
+        const elapsed = (now - state.questionShownAt) / 1000;
+        const speedBonus = Math.max(0, Math.round((3.0 - elapsed) * 20));
         const pts = 100 + speedBonus;
 
-        if (player === 1) {
+        if (playerNum === 1) {
           b.p1Score += pts;
           b.p1Wins++;
         } else {
@@ -1667,51 +1900,44 @@
           b.p2Wins++;
         }
 
-        // Highlight correct button on both panels
-        document.querySelectorAll('#p1-choices button')[idx].classList.add('choice-correct');
-        document.querySelectorAll('#p2-choices button')[idx].classList.add('choice-correct');
-
-        fb.className = `h-7 flex items-center justify-center text-sm sm:text-lg font-black ${player === 1 ? 'text-blue-600' : 'text-rose-600'}`;
-        fb.textContent = `${player === 1 ? '🔵 블루 팀' : '🔴 레드 팀'} 선취! (+${pts}점) · 예: ${item.example}`;
-
+        if (buttons[idx]) buttons[idx].classList.add('choice-correct');
+        const teamName = playerNum === 1 ? '🔵 블루 팀 정답!' : '🔴 레드 팀 정답!';
+        document.getElementById('battle-feedback').textContent = `${teamName} 예: ${state.currentItem.example} (+${pts}점)`;
+        speakWord(state.currentItem.speak);
         playSound('correct');
-        speakWord(item.speak);
 
         if (btnEl) {
           const rect = btnEl.getBoundingClientRect();
-          spawnFloatingScore(`+${pts}`, rect.left + rect.width / 2, rect.top, player === 1 ? 'text-blue-500' : 'text-rose-500');
+          spawnFloatingScore(`+${pts}`, rect.left + rect.width / 2, rect.top, playerNum === 1 ? 'text-blue-500' : 'text-rose-500');
         }
 
-        // Clear any active lockouts before next round
-        if (b.p1LockInterval) clearInterval(b.p1LockInterval);
-        if (b.p2LockInterval) clearInterval(b.p2LockInterval);
-        b.p1LockedUntil = 0;
-        b.p2LockedUntil = 0;
-        document.getElementById('p1-lockout').classList.add('hidden');
-        document.getElementById('p2-lockout').classList.add('hidden');
-
-        b.round++;
+        const isLastRound = state.winCondition !== '60s' && b.round >= b.maxRounds;
+        if (!isLastRound && state.winCondition !== '60s') {
+          b.round++;
+        }
         update2PHUD();
 
-        const reachedRoundLimit = state.winCondition !== '60s' && b.round > b.maxRounds;
-        state.nextQTimer = setTimeout(() => {
+        state.nextQuestionTimeout = setTimeout(() => {
           if (state.screen !== '2p') return;
-          if (reachedRoundLimit || (state.winCondition === '60s' && b.timeLeft <= 0)) {
+          if (isLastRound || (state.winCondition === '60s' && b.timeLeft <= 0)) {
             finish2PGame();
           } else {
             loadNext2PQuestion();
           }
-        }, 780);
+        }, 700);
       } else {
-        // Wrong answer -> lock out this player for 1.5s
-        recordMissed(item);
-        pButtons[idx].classList.add('choice-wrong');
-        const panel = document.getElementById(player === 1 ? 'p1-panel' : 'p2-panel');
+        recordMissed(state.currentItem);
+        if (buttons[idx]) buttons[idx].classList.add('choice-wrong');
+        const panel = document.getElementById(playerNum === 1 ? 'p1-panel' : 'p2-panel');
         panel.classList.remove('animate-shake');
         void panel.offsetWidth;
         panel.classList.add('animate-shake');
         playSound('wrong');
-        apply2PLockout(player);
+        apply2PLockout(playerNum);
+
+        setTimeout(() => {
+          if (buttons[idx]) buttons[idx].classList.remove('choice-wrong');
+        }, 400);
       }
     }
 
@@ -1720,32 +1946,32 @@
       const b = state.p2Battle;
       let trophy = '🤝';
       let title = '무승부!';
-      let subtitle = '두 팀 모두 막상막하의 파닉스 실력이에요!';
-      const topScore = Math.max(b.p1Score, b.p2Score);
+      let subtitle = '두 팀의 실력이 막상막하네요! 다시 승부를 가려보세요!';
 
       if (b.p1Score > b.p2Score) {
         trophy = '🔵🏆';
-        title = '블루 팀 승리!';
-        subtitle = `블루 팀이 ${b.p1Score.toLocaleString()}점으로 승리했습니다!`;
+        title = '🔵 블루 팀 승리!';
+        subtitle = `블루 팀이 ${b.p1Score.toLocaleString()}점으로 우승했습니다!`;
       } else if (b.p2Score > b.p1Score) {
         trophy = '🔴🏆';
-        title = '레드 팀 승리!';
-        subtitle = `레드 팀이 ${b.p2Score.toLocaleString()}점으로 승리했습니다!`;
+        title = '🔴 레드 팀 승리!';
+        subtitle = `레드 팀이 ${b.p2Score.toLocaleString()}점으로 우승했습니다!`;
       }
 
+      const bestScore = Math.max(b.p1Score, b.p2Score);
       showResultScreen({
         trophy,
         title,
         subtitle,
-        scoreForGrade: topScore,
+        scoreForGrade: bestScore,
         gradeMode: '2p',
         allowSave: false,
         showRetryStage: false,
-        restartLabel: '⚔️ 한 판 더 대결!',
+        restartLabel: '⚔️ 다시 대결하기',
         stats: [
-          { label: '🔵 블루 팀', value: `${b.p1Score.toLocaleString()}점 (${b.p1Wins}승)`, color: 'text-blue-600' },
-          { label: '🔴 레드 팀', value: `${b.p2Score.toLocaleString()}점 (${b.p2Wins}승)`, color: 'text-rose-600' },
-          { label: '진행 라운드', value: `${b.p1Wins + b.p2Wins}문제`, color: 'text-indigo-600' }
+          { label: '🔵 블루 팀 점수', value: `${b.p1Score.toLocaleString()}점 (${b.p1Wins}승)`, color: 'text-blue-600' },
+          { label: '🔴 레드 팀 점수', value: `${b.p2Score.toLocaleString()}점 (${b.p2Wins}승)`, color: 'text-rose-600' },
+          { label: '점수 차이', value: `${Math.abs(b.p1Score - b.p2Score).toLocaleString()}점`, color: 'text-indigo-600' }
         ]
       });
       playSound('fanfare');
@@ -1753,52 +1979,44 @@
     }
 
     /* =========================================================================
-       11. STAGE ADVENTURE MODE (5 Stages + Final Ending)
+       10. STAGE ADVENTURE MODE (5 STAGES + FINAL ENDING)
        ========================================================================= */
     function renderStageMap() {
       const mapEl = document.getElementById('stage-map');
       mapEl.innerHTML = '';
-      STAGE_CONFIG.forEach((cfg, i) => {
-        const isDone = i < state.stage.index;
-        const isCurrent = i === state.stage.index;
-
+      STAGE_CONFIG.forEach((cfg, idx) => {
+        const isCurrent = idx === state.stage.index;
+        const isCleared = idx < state.stage.index;
         const node = document.createElement('div');
-        node.className = `flex-1 rounded-xl py-1.5 px-1 text-center transition border-2 ${
-          isCurrent
-            ? 'bg-emerald-500 text-white border-emerald-600 shadow-sm scale-[1.03]'
-            : isDone
-              ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
-              : 'bg-slate-50 text-slate-400 border-slate-200'
-        }`;
+        node.className = isCurrent
+          ? 'flex-1 py-1.5 px-1 rounded-xl bg-emerald-500 text-white text-center font-black text-[11px] sm:text-xs shadow-sm transition'
+          : isCleared
+            ? 'flex-1 py-1.5 px-1 rounded-xl bg-emerald-100 text-emerald-800 text-center font-bold text-[11px] sm:text-xs transition'
+            : 'flex-1 py-1.5 px-1 rounded-xl bg-slate-100 text-slate-400 text-center font-bold text-[11px] sm:text-xs transition';
         node.innerHTML = `
-          <div class="text-sm sm:text-base leading-none">${isDone ? '✅' : cfg.icon}</div>
-          <div class="text-[10px] sm:text-[11px] font-black mt-0.5 truncate">S${cfg.stage}</div>
+          <div>${isCleared ? '✅' : cfg.icon}</div>
+          <div class="truncate">S${cfg.stage}</div>
         `;
         mapEl.appendChild(node);
       });
     }
 
     function updateStageHUD() {
-      const cfg = STAGE_CONFIG[state.stage.index];
       const s = state.stage;
-
-      document.getElementById('stage-timer').textContent = Math.max(0, Math.ceil(s.timeLeft));
-      document.getElementById('stage-score').textContent = s.score.toLocaleString();
+      const cfg = STAGE_CONFIG[s.index];
+      document.getElementById('stage-timer').textContent = Math.ceil(s.timeLeft);
+      document.getElementById('stage-score').textContent = s.totalScore.toLocaleString();
       document.getElementById('stage-progress-text').textContent = `${s.correctInStage} / ${cfg.target}`;
+      document.getElementById('stage-timebar').style.width = `${Math.max(0, (s.timeLeft / cfg.timeLimit) * 100)}%`;
 
-      const fullHearts = Math.max(0, s.hearts);
-      const emptyHearts = Math.max(0, 3 - fullHearts);
-      document.getElementById('stage-hearts').textContent = '❤️'.repeat(fullHearts) + '🖤'.repeat(emptyHearts);
-
-      const pct = Math.max(0, (s.timeLeft / cfg.timeLimit) * 100);
-      document.getElementById('stage-timebar').style.width = `${pct}%`;
-
-      document.getElementById('stage-badge').textContent = `STAGE ${cfg.stage} · ${cfg.icon} ${cfg.name}`;
+      const full = Math.max(0, s.hearts);
+      const empty = Math.max(0, 3 - full);
+      document.getElementById('stage-hearts').textContent = '❤️'.repeat(full) + '🖤'.repeat(empty);
 
       const comboBadge = document.getElementById('stage-combo-badge');
       if (s.combo >= 3) {
+        comboBadge.textContent = s.combo >= 8 ? `🔥 ${s.combo}콤보` : `⚡ ${s.combo}콤보`;
         comboBadge.classList.remove('hidden');
-        comboBadge.textContent = s.combo >= 10 ? `🔥 ${s.combo} 콤보!` : `⚡ ${s.combo} 콤보`;
       } else {
         comboBadge.classList.add('hidden');
       }
@@ -1808,14 +2026,14 @@
       clearAllTimers();
       const cfg = STAGE_CONFIG[stageIdx];
       state.stage.index = stageIdx;
-      state.stage.stageStartScore = state.stage.score;
+      state.stage.stageStartScore = state.stage.totalScore;
       state.stage.correctInStage = 0;
       state.stage.hearts = 3;
       state.stage.timeLeft = cfg.timeLimit;
-      state.stage.combo = 0;
-      state.currentItem = null;
 
       state.pool = PHONICS_DATA.filter(item => cfg.cats.includes(item.cat));
+      document.getElementById('stage-badge').textContent = `STAGE ${cfg.stage} · ${cfg.icon} ${cfg.name}`;
+
       renderStageMap();
       updateStageHUD();
       showScreen('screen-stage');
@@ -1827,16 +2045,12 @@
     }
 
     function startStageTimer() {
-      const cfg = STAGE_CONFIG[state.stage.index];
-      const startTime = Date.now();
-      state.mainTimer = setInterval(() => {
-        const elapsed = (Date.now() - startTime) / 1000;
-        state.stage.timeLeft = Math.max(0, cfg.timeLimit - elapsed);
+      if (state.mainInterval) clearInterval(state.mainInterval);
+      state.mainInterval = setInterval(() => {
+        state.stage.timeLeft = Math.max(0, state.stage.timeLeft - 0.1);
         updateStageHUD();
         if (state.stage.timeLeft <= 0) {
-          clearInterval(state.mainTimer);
-          state.mainTimer = null;
-          failStage('시간이 모두 지났어요!');
+          finishStageGame(false, '시간이 다 되었어요!');
         }
       }, 100);
     }
@@ -1847,7 +2061,7 @@
       state.currentItem = q.item;
       state.currentChoices = q.choices;
       state.correctIndex = q.correctIndex;
-      state.questionStartTime = Date.now();
+      state.questionShownAt = Date.now();
       state.questionLocked = false;
 
       const symEl = document.getElementById('stage-symbol');
@@ -1855,7 +2069,6 @@
       symEl.classList.remove('animate-pop');
       void symEl.offsetWidth;
       symEl.classList.add('animate-pop');
-
       document.getElementById('stage-feedback').textContent = '';
 
       const container = document.getElementById('stage-choices');
@@ -1868,158 +2081,141 @@
         btn.innerHTML = `
           <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 font-en text-sm font-black flex items-center justify-center shrink-0">${idx + 1}</span>
           <span class="flex-1 text-center">${sound}</span>
-          <span class="w-7 shrink-0"></span>
         `;
         container.appendChild(btn);
       });
     }
 
     function handleStageAnswer(idx, btnEl) {
-      if (state.questionLocked || state.screen !== 'stage') return;
-      state.questionLocked = true;
-      state.stage.totalAttempts++;
-
-      const cfg = STAGE_CONFIG[state.stage.index];
+      if (state.screen !== 'stage' || state.questionLocked) return;
+      const s = state.stage;
+      const cfg = STAGE_CONFIG[s.index];
       const buttons = document.querySelectorAll('#stage-choices button');
       const card = document.getElementById('stage-card');
-      const fb = document.getElementById('stage-feedback');
-      const item = state.currentItem;
+      s.totalAttempts++;
 
       if (idx === state.correctIndex) {
-        state.stage.correctInStage++;
-        state.stage.totalCorrect++;
-        state.stage.combo++;
-        if (state.stage.combo > state.stage.maxCombo) {
-          state.stage.maxCombo = state.stage.combo;
-        }
+        state.questionLocked = true;
+        s.correctInStage++;
+        s.totalCorrect++;
+        s.combo++;
+        if (s.combo > s.maxCombo) s.maxCombo = s.combo;
 
-        const reactionSec = (Date.now() - state.questionStartTime) / 1000;
-        const speedBonus = Math.max(0, Math.round((3.0 - reactionSec) * 40));
-        const mult = state.stage.combo >= 10 ? 2.5 : (state.stage.combo >= 5 ? 2 : (state.stage.combo >= 3 ? 1.5 : 1));
-        const pts = Math.round((120 + speedBonus) * mult);
-        state.stage.score += pts;
+        const elapsed = (Date.now() - state.questionShownAt) / 1000;
+        const speedBonus = Math.max(0, Math.round((3.0 - elapsed) * 35));
+        const mult = s.combo >= 8 ? 2.5 : (s.combo >= 4 ? 1.5 : 1);
+        const pts = Math.round((150 + speedBonus) * mult);
+        s.totalScore += pts;
 
-        buttons[idx].classList.add('choice-correct');
-        fb.className = 'h-8 flex items-center justify-center text-sm sm:text-lg font-black text-emerald-600';
-        fb.textContent = `⭕ 정답! 예: ${item.example} (+${pts}점)`;
-
-        playSound(state.stage.combo >= 5 ? 'fever' : 'correct');
-        speakWord(item.speak);
+        if (buttons[idx]) buttons[idx].classList.add('choice-correct');
+        document.getElementById('stage-feedback').textContent = `⭕ 예: ${state.currentItem.example} (+${pts}점)`;
+        speakWord(state.currentItem.speak);
+        playSound(s.combo >= 4 ? 'fever' : 'correct');
 
         if (btnEl) {
           const rect = btnEl.getBoundingClientRect();
-          spawnFloatingScore(`+${pts}`, rect.left + rect.width / 2, rect.top, 'text-emerald-500');
+          spawnFloatingScore(`+${pts}`, rect.left + rect.width / 2, rect.top, mult >= 1.5 ? 'text-amber-500' : 'text-emerald-500');
         }
-
         updateStageHUD();
 
-        if (state.stage.correctInStage >= cfg.target) {
-          // Stage Cleared!
-          if (state.mainTimer) {
-            clearInterval(state.mainTimer);
-            state.mainTimer = null;
-          }
-          state.nextQTimer = setTimeout(() => completeStage(), 550);
+        if (s.correctInStage >= cfg.target) {
+          if (state.mainInterval) { clearInterval(state.mainInterval); state.mainInterval = null; }
+          state.nextQuestionTimeout = setTimeout(() => {
+            handleStageClear();
+          }, 500);
         } else {
-          state.nextQTimer = setTimeout(() => {
-            if (state.screen === 'stage') loadNextStageQuestion();
-          }, 480);
+          state.nextQuestionTimeout = setTimeout(() => {
+            if (state.screen === 'stage' && state.stage.timeLeft > 0) {
+              loadNextStageQuestion();
+            }
+          }, 420);
         }
       } else {
-        state.stage.combo = 0;
-        state.stage.hearts--;
-        recordMissed(item);
+        s.combo = 0;
+        s.hearts--;
+        recordMissed(state.currentItem);
 
-        buttons[idx].classList.add('choice-wrong');
-        buttons[state.correctIndex].classList.add('choice-correct');
+        if (buttons[idx]) buttons[idx].classList.add('choice-wrong');
         card.classList.remove('animate-shake');
         void card.offsetWidth;
         card.classList.add('animate-shake');
-
-        fb.className = 'h-8 flex items-center justify-center text-sm sm:text-lg font-black text-rose-600';
-        fb.textContent = `❌ 정답은 [${item.sound}] · 예: ${item.example}`;
+        document.getElementById('stage-feedback').textContent = `❌ 아쉬워요! 생명이 1 줄었어요!`;
         playSound('wrong');
         updateStageHUD();
 
-        if (state.stage.hearts <= 0) {
-          if (state.mainTimer) {
-            clearInterval(state.mainTimer);
-            state.mainTimer = null;
-          }
-          state.nextQTimer = setTimeout(() => failStage('생명을 모두 사용했어요!'), 850);
+        if (s.hearts <= 0) {
+          state.questionLocked = true;
+          if (state.mainInterval) { clearInterval(state.mainInterval); state.mainInterval = null; }
+          state.nextQuestionTimeout = setTimeout(() => {
+            finishStageGame(false, '생명을 모두 사용했어요!');
+          }, 500);
         } else {
-          state.nextQTimer = setTimeout(() => {
-            if (state.screen === 'stage') loadNextStageQuestion();
-          }, 950);
+          setTimeout(() => {
+            if (buttons[idx]) buttons[idx].classList.remove('choice-wrong');
+          }, 380);
         }
       }
     }
 
-    function completeStage() {
-      const cfg = STAGE_CONFIG[state.stage.index];
-      const timeBonus = Math.round(state.stage.timeLeft * 15);
-      const heartBonus = state.stage.hearts * 100;
-      const totalClearBonus = cfg.clearBonus + heartBonus;
-      state.stage.score += totalClearBonus + timeBonus;
+    function handleStageClear() {
+      const s = state.stage;
+      const cfg = STAGE_CONFIG[s.index];
+      const timeBonus = Math.ceil(s.timeLeft) * 15;
+      s.totalScore += cfg.clearBonus + timeBonus;
       updateStageHUD();
 
-      // Check if Final Stage (Stage 5) cleared
-      if (state.stage.index >= STAGE_CONFIG.length - 1) {
-        state.stage.clearedAll = true;
-        finishStageAdventure(true, '');
+      // Check if Final Boss Stage (Stage 5) was cleared
+      if (s.index >= STAGE_CONFIG.length - 1) {
+        s.clearedAll = true;
+        finishStageGame(true, '모든 스테이지를 정복하고 파닉스 왕국의 영웅이 되었어요!');
         return;
       }
 
-      // Show Stage Clear Intermission Overlay
-      const nextCfg = STAGE_CONFIG[state.stage.index + 1];
+      // Show Stage Clear Intermission Modal
+      const nextCfg = STAGE_CONFIG[s.index + 1];
       document.getElementById('stage-clear-icon').textContent = cfg.icon;
       document.getElementById('stage-clear-subtitle').textContent = `STAGE ${cfg.stage} CLEAR!`;
       document.getElementById('stage-clear-title').textContent = `${cfg.name} 정복 완료!`;
-      document.getElementById('stage-bonus-clear').textContent = `+${totalClearBonus.toLocaleString()}점`;
+      document.getElementById('stage-bonus-clear').textContent = `+${cfg.clearBonus.toLocaleString()}점`;
       document.getElementById('stage-bonus-time').textContent = `+${timeBonus.toLocaleString()}점`;
-      document.getElementById('stage-bonus-total').textContent = `${state.stage.score.toLocaleString()}점`;
-      document.getElementById('stage-next-preview').textContent = `다음 목적지: ${nextCfg.icon} Stage ${nextCfg.stage} [${nextCfg.name}] — ${nextCfg.desc}`;
+      document.getElementById('stage-bonus-total').textContent = `${s.totalScore.toLocaleString()}점`;
+      document.getElementById('stage-next-preview').textContent = `다음 목적지: ${nextCfg.icon} Stage ${nextCfg.stage} ${nextCfg.name} (${nextCfg.target}문제)`;
 
       document.getElementById('stage-clear-overlay').classList.remove('hidden');
       playSound('stageClear');
-      launchConfetti();
     }
 
     function nextStage() {
-      stopConfetti();
       document.getElementById('stage-clear-overlay').classList.add('hidden');
       beginStage(state.stage.index + 1);
     }
 
-    function failStage(reason) {
-      finishStageAdventure(false, reason);
-    }
-
     function retryCurrentStage() {
-      // Restore score back to start of this stage and retry
-      state.stage.score = state.stage.stageStartScore;
+      // Restore score back to start of failed stage for fairness
+      state.stage.totalScore = state.stage.stageStartScore;
+      state.stage.combo = 0;
       beginStage(state.stage.index);
     }
 
-    function finishStageAdventure(isVictory, failReason) {
+    function finishStageGame(clearedAll, reasonText) {
       clearAllTimers();
       const s = state.stage;
       const cfg = STAGE_CONFIG[s.index];
       const acc = s.totalAttempts > 0 ? Math.round((s.totalCorrect / s.totalAttempts) * 100) : 0;
 
-      if (isVictory) {
+      if (clearedAll) {
         showResultScreen({
           trophy: '👑🎉',
           title: 'FINAL ENDING! 파닉스 왕국 정복!',
-          subtitle: '축하합니다! 5단계 보스전까지 모든 스테이지를 완벽하게 클리어했어요!',
-          scoreForGrade: s.score,
+          subtitle: reasonText,
+          scoreForGrade: s.totalScore,
           gradeMode: 'stage',
           allowSave: true,
           showRetryStage: false,
-          restartLabel: '🗺️ 1단계부터 다시 도전',
+          restartLabel: '🗺️ 1단계부터 다시 도전!',
           stats: [
-            { label: '최종 엔딩 점수', value: `${s.score.toLocaleString()}점`, color: 'text-amber-600' },
-            { label: '클리어 단계', value: '5 / 5 ALL CLEAR', color: 'text-emerald-600' },
+            { label: '최종 누적 점수', value: `${s.totalScore.toLocaleString()}점`, color: 'text-amber-600' },
+            { label: '도달 스테이지', value: 'ALL CLEAR (5/5)', color: 'text-emerald-600' },
             { label: '정확도 / 최대콤보', value: `${acc}% · ${s.maxCombo}콤보`, color: 'text-indigo-600' }
           ]
         });
@@ -2028,17 +2224,17 @@
       } else {
         showResultScreen({
           trophy: '💪',
-          title: `STAGE ${cfg.stage} 도전 실패`,
-          subtitle: `${failReason} (${cfg.icon} ${cfg.name}에서 멈췄어요. 다시 도전해 볼까요?)`,
-          scoreForGrade: s.score,
+          title: `Stage ${cfg.stage} 도전 실패!`,
+          subtitle: `${cfg.icon} ${cfg.name}에서 ${reasonText}`,
+          scoreForGrade: s.totalScore,
           gradeMode: 'stage',
-          allowSave: s.score > 0,
+          allowSave: s.totalScore > 0,
           showRetryStage: true,
-          restartLabel: '🔄 1단계부터 처음부터',
+          restartLabel: '🔄 1단계부터 처음 도전',
           stats: [
-            { label: '현재 누적 점수', value: `${s.score.toLocaleString()}점`, color: 'text-amber-600' },
-            { label: '도달 스테이지', value: `STAGE ${cfg.stage} / 5`, color: 'text-rose-600' },
-            { label: '총 정답 수', value: `${s.totalCorrect}문제 (${acc}%)`, color: 'text-indigo-600' }
+            { label: '현재 누적 점수', value: `${s.totalScore.toLocaleString()}점`, color: 'text-amber-600' },
+            { label: '진행 상황', value: `S${cfg.stage} (${s.correctInStage}/${cfg.target})`, color: 'text-rose-600' },
+            { label: '정확도 / 최대콤보', value: `${acc}% · ${s.maxCombo}콤보`, color: 'text-indigo-600' }
           ]
         });
         playSound('fail');
@@ -2046,11 +2242,518 @@
     }
 
     /* =========================================================================
+       11. PHONICS RAIN (소나기) MODE LOGIC
+       ========================================================================= */
+    function initRainGame() {
+      state.rain = {
+        rafId: null,
+        drops: [],
+        nextDropId: 1,
+        targetId: null,
+        score: 0,
+        combo: 0,
+        maxCombo: 0,
+        cleared: 0,
+        attempts: 0,
+        hearts: 5,
+        level: 1,
+        lastFrameTime: 0,
+        spawnAccum: 0,
+        freezeUntil: 0,
+        spawnedCount: 0,
+        wrongLockUntil: 0,
+        bannerTimer: null
+      };
+
+      // Populate decorative background rain streaks
+      const streakWrap = document.getElementById('rain-bg-streaks');
+      streakWrap.innerHTML = '';
+      for (let i = 0; i < 18; i++) {
+        const s = document.createElement('div');
+        s.className = 'rain-streak';
+        s.style.left = `${(i * 5.7 + Math.random() * 4) % 100}%`;
+        s.style.animationDelay = `${(Math.random() * 1.2).toFixed(2)}s`;
+        s.style.animationDuration = `${(0.8 + Math.random() * 0.6).toFixed(2)}s`;
+        streakWrap.appendChild(s);
+      }
+
+      document.getElementById('rain-drops-layer').innerHTML = '';
+      document.getElementById('rain-freeze-badge').classList.add('hidden');
+      document.getElementById('rain-banner').classList.add('hidden');
+      document.getElementById('rain-field').classList.remove('rain-frozen');
+      document.getElementById('rain-feedback').textContent = '🌊 파닉스가 물에 빠지기 전에 아래 소리를 눌러 방어하세요!';
+
+      updateRainSky(1);
+      updateRainHUD();
+      clearRainChoices();
+      showScreen('screen-rain');
+
+      runCountdown(() => {
+        spawnRaindrop();
+        ensureRainTarget();
+        state.rain.lastFrameTime = performance.now();
+        state.rain.rafId = requestAnimationFrame(rainTick);
+      });
+    }
+
+    function updateRainSky(level) {
+      const field = document.getElementById('rain-field');
+      field.classList.remove('rain-sky-1', 'rain-sky-2', 'rain-sky-3', 'rain-sky-4');
+      const skyIdx = Math.min(4, Math.floor((level - 1) / 2) + 1);
+      field.classList.add(`rain-sky-${skyIdx}`);
+    }
+
+    function updateRainHUD() {
+      const r = state.rain;
+      document.getElementById('rain-level').textContent = `LV.${r.level}`;
+      document.getElementById('rain-score').textContent = r.score.toLocaleString();
+
+      const comboEl = document.getElementById('rain-combo');
+      const comboBox = document.getElementById('rain-combo-box');
+      if (r.combo >= 10) {
+        comboEl.textContent = `${r.combo}🔥`;
+        comboBox.classList.add('fever-glow');
+      } else if (r.combo >= 3) {
+        comboEl.textContent = `${r.combo}⚡`;
+        comboBox.classList.remove('fever-glow');
+      } else {
+        comboEl.textContent = `${r.combo} / ${r.cleared}개`;
+        comboBox.classList.remove('fever-glow');
+      }
+
+      const full = Math.max(0, r.hearts);
+      const empty = Math.max(0, 5 - full);
+      document.getElementById('rain-hearts').textContent = '❤️'.repeat(full) + '🖤'.repeat(empty);
+    }
+
+    function showRainBanner(text) {
+      const el = document.getElementById('rain-banner');
+      el.textContent = text;
+      el.classList.remove('hidden', 'animate-pop');
+      void el.offsetWidth;
+      el.classList.add('animate-pop');
+      if (state.rain.bannerTimer) clearTimeout(state.rain.bannerTimer);
+      state.rain.bannerTimer = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 1500);
+    }
+
+    function spawnRainSplash(xPct, yPx, borderColor = '#38bdf8') {
+      const layer = document.getElementById('rain-drops-layer');
+      const sp = document.createElement('div');
+      sp.className = 'rain-splash';
+      sp.style.left = `${xPct}%`;
+      sp.style.top = `${yPx + 22}px`;
+      sp.style.borderColor = borderColor;
+      layer.appendChild(sp);
+      setTimeout(() => sp.remove(), 400);
+    }
+
+    function spawnRaindrop() {
+      const r = state.rain;
+      const activeSymbols = new Set(r.drops.map(d => d.item.symbol));
+      let availablePool = state.pool.filter(item => !activeSymbols.has(item.symbol));
+      if (availablePool.length === 0) availablePool = state.pool;
+
+      const q = pickQuestion(availablePool, null);
+      r.spawnedCount++;
+
+      // Determine special item type (about 16% chance after first 3 drops)
+      let special = null;
+      if (r.spawnedCount > 3 && Math.random() < 0.16) {
+        const roll = Math.random();
+        if (r.hearts < 5 && roll < 0.35) {
+          special = 'heal';
+        } else if (roll < 0.72) {
+          special = 'freeze';
+        } else {
+          special = 'bomb';
+        }
+      }
+
+      // Pick a horizontal x% that avoids overlapping the newest drop
+      let x = 15 + Math.random() * 70;
+      if (r.drops.length > 0) {
+        const lastX = r.drops[r.drops.length - 1].x;
+        for (let tries = 0; tries < 6; tries++) {
+          const candidate = 14 + Math.random() * 72;
+          if (Math.abs(candidate - lastX) > 20) {
+            x = candidate;
+            break;
+          }
+        }
+      }
+
+      const baseSpeed = 34 + (r.level - 1) * 7.5;
+      const speed = baseSpeed * (0.9 + Math.random() * 0.22);
+
+      const drop = {
+        id: r.nextDropId++,
+        item: q.item,
+        choices: q.choices,
+        correctIndex: q.correctIndex,
+        x,
+        y: -18,
+        speed,
+        special,
+        el: null
+      };
+
+      const el = document.createElement('div');
+      const specialClass = special === 'freeze'
+        ? 'raindrop-freeze'
+        : special === 'bomb'
+          ? 'raindrop-bomb'
+          : special === 'heal'
+            ? 'raindrop-heal'
+            : '';
+      const specialIcon = special === 'freeze'
+        ? '❄️'
+        : special === 'bomb'
+          ? '💣'
+          : special === 'heal'
+            ? '❤️'
+            : '💧';
+
+      el.className = `raindrop ${specialClass}`;
+      el.style.left = `${drop.x}%`;
+      el.style.top = `${drop.y}px`;
+      el.innerHTML = `
+        <span class="text-sm sm:text-base leading-none">${specialIcon}</span>
+        <span class="font-en text-xl sm:text-2xl font-bold text-slate-900 leading-none">${drop.item.symbol}</span>
+      `;
+      el.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        if (state.screen !== 'rain') return;
+        selectRainTarget(drop.id);
+        playSound('tick');
+      });
+
+      drop.el = el;
+      document.getElementById('rain-drops-layer').appendChild(el);
+      r.drops.push(drop);
+
+      if (r.targetId === null) {
+        selectRainTarget(drop.id);
+      }
+    }
+
+    function selectRainTarget(dropId) {
+      const r = state.rain;
+      const target = r.drops.find(d => d.id === dropId);
+      if (!target) {
+        r.targetId = null;
+        clearRainChoices();
+        return;
+      }
+      r.targetId = target.id;
+
+      r.drops.forEach(d => {
+        if (!d.el) return;
+        if (d.id === target.id) {
+          d.el.classList.add('raindrop-target');
+        } else {
+          d.el.classList.remove('raindrop-target');
+        }
+      });
+
+      const specialTag = target.special === 'freeze'
+        ? ' (❄️ 4초 멈춤)'
+        : target.special === 'bomb'
+          ? ' (💣 전체 제거)'
+          : target.special === 'heal'
+            ? ' (❤️ 생명 +1)'
+            : '';
+      document.getElementById('rain-target-pill').textContent = `🎯 목표: ${target.item.symbol}${specialTag}`;
+      renderRainChoices(target);
+    }
+
+    function ensureRainTarget() {
+      const r = state.rain;
+      if (r.drops.length === 0) {
+        r.targetId = null;
+        clearRainChoices();
+        return;
+      }
+      const existing = r.drops.find(d => d.id === r.targetId);
+      if (existing) return;
+
+      // Auto-target the lowest drop (closest to water)
+      let lowest = r.drops[0];
+      for (const d of r.drops) {
+        if (d.y > lowest.y) lowest = d;
+      }
+      selectRainTarget(lowest.id);
+    }
+
+    function cycleRainTarget() {
+      const r = state.rain;
+      if (r.drops.length <= 1) return;
+      const sorted = [...r.drops].sort((a, b) => b.y - a.y);
+      const curIdx = sorted.findIndex(d => d.id === r.targetId);
+      const nextDrop = sorted[(curIdx + 1) % sorted.length];
+      selectRainTarget(nextDrop.id);
+      playSound('tick');
+    }
+
+    function clearRainChoices() {
+      document.getElementById('rain-target-pill').textContent = '🎯 목표: 파닉스 내려오는 중...';
+      const container = document.getElementById('rain-choices');
+      container.innerHTML = '';
+      for (let i = 0; i < 4; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = true;
+        btn.className = 'choice-btn rounded-2xl p-3.5 sm:p-4 text-lg sm:text-xl font-black text-slate-300 opacity-60 flex items-center justify-center';
+        btn.textContent = '···';
+        container.appendChild(btn);
+      }
+    }
+
+    function renderRainChoices(drop) {
+      const container = document.getElementById('rain-choices');
+      container.innerHTML = '';
+      drop.choices.forEach((sound, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'choice-btn rounded-2xl p-3.5 sm:p-4 text-lg sm:text-xl font-black text-slate-800 flex items-center justify-between gap-1.5';
+        btn.onclick = (e) => handleRainAnswer(idx, e.currentTarget);
+        btn.innerHTML = `
+          <span class="w-6 h-6 rounded-lg bg-sky-100 text-sky-700 font-en text-xs font-black flex items-center justify-center shrink-0">${idx + 1}</span>
+          <span class="flex-1 text-center">${sound}</span>
+        `;
+        container.appendChild(btn);
+      });
+    }
+
+    function rainTick(now) {
+      if (state.screen !== 'rain') return;
+      const r = state.rain;
+      const dt = Math.min(0.1, (now - r.lastFrameTime) / 1000);
+      r.lastFrameTime = now;
+
+      const field = document.getElementById('rain-field');
+      const fieldH = field.clientHeight || 360;
+      const waterY = fieldH - 46;
+      const wallNow = Date.now();
+      const isFrozen = wallNow < r.freezeUntil;
+
+      // Update freeze indicator
+      const freezeBadge = document.getElementById('rain-freeze-badge');
+      if (isFrozen) {
+        const rem = ((r.freezeUntil - wallNow) / 1000).toFixed(1);
+        freezeBadge.textContent = `❄️ 얼음 정지 ${rem}s`;
+        freezeBadge.classList.remove('hidden');
+        field.classList.add('rain-frozen');
+      } else {
+        freezeBadge.classList.add('hidden');
+        field.classList.remove('rain-frozen');
+      }
+
+      // Spawn new raindrops based on level
+      const maxDrops = Math.min(5, 2 + Math.floor((r.level - 1) / 2));
+      const spawnInterval = Math.max(1250, 2900 - (r.level - 1) * 230);
+      if (!isFrozen) {
+        r.spawnAccum += dt * 1000;
+        if (r.drops.length === 0 && r.spawnAccum < spawnInterval - 280) {
+          r.spawnAccum = spawnInterval - 280;
+        }
+        if (r.drops.length < maxDrops && r.spawnAccum >= spawnInterval) {
+          r.spawnAccum = 0;
+          spawnRaindrop();
+        }
+      }
+
+      // Move all active drops
+      let lostTarget = false;
+      for (let i = r.drops.length - 1; i >= 0; i--) {
+        const d = r.drops[i];
+        if (!isFrozen) {
+          d.y += d.speed * dt;
+        }
+        if (d.el) {
+          d.el.style.top = `${d.y}px`;
+          if (d.y > waterY * 0.72) {
+            d.el.classList.add('raindrop-danger');
+          } else {
+            d.el.classList.remove('raindrop-danger');
+          }
+        }
+
+        // Check ground/water collision
+        if (d.y + 38 >= waterY) {
+          spawnRainSplash(d.x, waterY - 22, '#ef4444');
+          if (d.el) d.el.remove();
+          r.drops.splice(i, 1);
+
+          r.hearts--;
+          r.combo = 0;
+          recordMissed(d.item);
+
+          if (d.id === r.targetId) {
+            r.targetId = null;
+            lostTarget = true;
+          }
+
+          document.getElementById('rain-feedback').textContent = `💧 놓쳤어요! [${d.item.symbol}] = ${d.item.sound} (예: ${d.item.example})`;
+          field.classList.remove('animate-shake');
+          void field.offsetWidth;
+          field.classList.add('animate-shake');
+          playSound('splash');
+          updateRainHUD();
+
+          if (r.hearts <= 0) {
+            finishRainGame();
+            return;
+          }
+        }
+      }
+
+      if (lostTarget || r.targetId === null) {
+        ensureRainTarget();
+      }
+
+      r.rafId = requestAnimationFrame(rainTick);
+    }
+
+    function handleRainAnswer(idx, btnEl) {
+      if (state.screen !== 'rain') return;
+      const r = state.rain;
+      const now = Date.now();
+      if (now < r.wrongLockUntil) return;
+
+      const targetIdx = r.drops.findIndex(d => d.id === r.targetId);
+      if (targetIdx === -1) return;
+
+      const drop = r.drops[targetIdx];
+      const buttons = document.querySelectorAll('#rain-choices button');
+      r.attempts++;
+
+      if (idx === drop.correctIndex) {
+        // Destroy targeted drop!
+        const field = document.getElementById('rain-field');
+        const fieldH = field.clientHeight || 360;
+        const heightRatio = Math.max(0, 1 - drop.y / fieldH);
+        const speedBonus = Math.round(heightRatio * 80);
+
+        r.cleared++;
+        r.combo++;
+        if (r.combo > r.maxCombo) r.maxCombo = r.combo;
+
+        const mult = r.combo >= 10 ? 3 : (r.combo >= 5 ? 2 : (r.combo >= 3 ? 1.5 : 1));
+        const pts = Math.round((100 + speedBonus) * mult);
+        r.score += pts;
+
+        // Visual splash at drop position
+        const splashColor = drop.special === 'bomb'
+          ? '#f59e0b'
+          : drop.special === 'heal'
+            ? '#f43f5e'
+            : '#34d399';
+        spawnRainSplash(drop.x, drop.y, splashColor);
+
+        if (drop.el) {
+          const rect = drop.el.getBoundingClientRect();
+          spawnFloatingScore(`+${pts}`, rect.left + rect.width / 2, rect.top, mult >= 2 ? 'text-amber-400' : 'text-emerald-400');
+          drop.el.remove();
+        }
+        r.drops.splice(targetIdx, 1);
+        r.targetId = null;
+
+        document.getElementById('rain-feedback').textContent = `⭕ [${drop.item.symbol}] = ${drop.item.sound} · 예: ${drop.item.example} (+${pts}점)`;
+        speakWord(drop.item.speak);
+
+        // Apply Special Item Effect
+        if (drop.special === 'freeze') {
+          r.freezeUntil = now + 4000;
+          showRainBanner('❄️ 얼음 방울! 4초간 소나기가 멈춥니다!');
+          playSound('item');
+        } else if (drop.special === 'heal') {
+          r.hearts = Math.min(5, r.hearts + 1);
+          showRainBanner('❤️ 하트 방울! 생명 +1 회복!');
+          playSound('item');
+        } else if (drop.special === 'bomb') {
+          const extraCount = r.drops.length;
+          let bombBonus = 0;
+          r.drops.forEach(other => {
+            spawnRainSplash(other.x, other.y, '#fbbf24');
+            if (other.el) other.el.remove();
+            r.cleared++;
+            bombBonus += 120;
+          });
+          r.drops = [];
+          r.score += bombBonus;
+          showRainBanner(extraCount > 0 ? `💣 번개 클리어! +${extraCount}개 추가 제거 (+${bombBonus}점)` : '💣 번개 방울 발동!');
+          playSound('item');
+        } else {
+          playSound(r.combo >= 5 ? 'fever' : 'correct');
+        }
+
+        // Level Up every 8 cleared drops
+        const newLevel = Math.floor(r.cleared / 8) + 1;
+        if (newLevel > r.level) {
+          r.level = newLevel;
+          updateRainSky(r.level);
+          showRainBanner(`⬆️ LEVEL ${r.level}! 소나기가 빨라집니다!`);
+          playSound('stageClear');
+        }
+
+        updateRainHUD();
+        ensureRainTarget();
+      } else {
+        // Wrong answer -> shake dock, combo reset, slight downward nudge
+        r.combo = 0;
+        r.wrongLockUntil = now + 320;
+        recordMissed(drop.item);
+
+        if (buttons[idx]) buttons[idx].classList.add('choice-wrong');
+        const dock = document.getElementById('rain-dock');
+        dock.classList.remove('animate-shake');
+        void dock.offsetWidth;
+        dock.classList.add('animate-shake');
+
+        const fieldH = document.getElementById('rain-field').clientHeight || 360;
+        drop.y = Math.min(fieldH - 96, drop.y + 22);
+        if (drop.el) drop.el.style.top = `${drop.y}px`;
+
+        document.getElementById('rain-feedback').textContent = '❌ 아쉬워요! 다시 소리를 골라보세요!';
+        playSound('wrong');
+        updateRainHUD();
+
+        setTimeout(() => {
+          if (buttons[idx]) buttons[idx].classList.remove('choice-wrong');
+        }, 320);
+      }
+    }
+
+    function finishRainGame() {
+      clearAllTimers();
+      const r = state.rain;
+      const acc = r.attempts > 0 ? Math.round((r.cleared / r.attempts) * 100) : 0;
+
+      showResultScreen({
+        trophy: '🌧️🏆',
+        title: '파닉스 소나기 종료!',
+        subtitle: `LV.${r.level}까지 버티며 총 ${r.cleared}개의 파닉스 방울을 막아냈어요!`,
+        scoreForGrade: r.score,
+        gradeMode: 'rain',
+        allowSave: true,
+        showRetryStage: false,
+        restartLabel: '🌧️ 소나기 다시 도전!',
+        stats: [
+          { label: '최종 점수', value: `${r.score.toLocaleString()}점`, color: 'text-amber-600' },
+          { label: '도달 레벨 / 제거', value: `LV.${r.level} (${r.cleared}개)`, color: 'text-sky-600' },
+          { label: '정확도 / 최대콤보', value: `${Math.min(100, acc)}% · ${r.maxCombo}콤보`, color: 'text-indigo-600' }
+        ]
+      });
+      playSound(r.cleared >= 10 ? 'fanfare' : 'fail');
+      if (r.cleared >= 10) launchConfetti();
+    }
+
+    /* =========================================================================
        12. RESULT SCREEN & MISSED PHONICS REVIEW
        ========================================================================= */
     function showResultScreen(opts) {
-      showScreen('screen-result');
-
       document.getElementById('result-trophy').textContent = opts.trophy;
       document.getElementById('result-title').textContent = opts.title;
       document.getElementById('result-subtitle').textContent = opts.subtitle;
@@ -2058,88 +2761,91 @@
       // Grade Badge
       const grade = getScoreGrade(opts.scoreForGrade, opts.gradeMode);
       state.lastFinalScore = opts.scoreForGrade;
-      state.lastGradeLetter = grade.letter;
+      state.lastFinalGrade = grade.letter;
 
       const gradeBox = document.getElementById('result-grade-box');
       const gradeCard = document.getElementById('grade-card');
-      gradeBox.classList.remove('hidden');
       gradeCard.className = `inline-flex items-center gap-4 px-6 py-4 rounded-3xl border-4 shadow-lg animate-grade ${grade.cardClass}`;
       document.getElementById('grade-letter').textContent = grade.letter;
-      document.getElementById('grade-label').textContent = opts.gradeMode === '2p' ? '우승 팀 등급' : '최종 등급';
       document.getElementById('grade-title').textContent = grade.title;
       document.getElementById('grade-desc').textContent = grade.desc;
+      gradeBox.classList.remove('hidden');
 
       // Stats Cards
-      const statsEl = document.getElementById('result-stats');
-      statsEl.innerHTML = '';
+      const statsWrap = document.getElementById('result-stats');
+      statsWrap.innerHTML = '';
       opts.stats.forEach(st => {
-        const card = document.createElement('div');
-        card.className = 'bg-slate-50 rounded-2xl p-3.5 border-2 border-slate-100';
-        card.innerHTML = `
-          <div class="text-xs font-bold text-slate-400 mb-1">${st.label}</div>
-          <div class="font-en text-lg sm:text-xl font-black ${st.color}">${st.value}</div>
+        const div = document.createElement('div');
+        div.className = 'bg-slate-50 rounded-2xl p-3.5 border-2 border-slate-100';
+        div.innerHTML = `
+          <div class="text-xs font-bold text-slate-400 mb-0.5">${st.label}</div>
+          <div class="font-en text-xl sm:text-2xl font-black ${st.color}">${st.value}</div>
         `;
-        statsEl.appendChild(card);
+        statsWrap.appendChild(div);
       });
 
-      // Save Score Form
+      // Score Save Form
       const saveBox = document.getElementById('save-score-box');
       const saveMsg = document.getElementById('save-score-msg');
       const nameInput = document.getElementById('player-name-input');
       saveMsg.classList.add('hidden');
-      nameInput.value = '';
       if (opts.allowSave) {
         saveBox.classList.remove('hidden');
+        nameInput.disabled = false;
+        nameInput.value = '';
       } else {
         saveBox.classList.add('hidden');
       }
 
-      // Retry Stage & Restart Labels
-      const retryBtn = document.getElementById('btn-retry-stage');
+      // Buttons
+      const retryStageBtn = document.getElementById('btn-retry-stage');
       if (opts.showRetryStage) {
-        retryBtn.classList.remove('hidden');
+        retryStageBtn.classList.remove('hidden');
       } else {
-        retryBtn.classList.add('hidden');
+        retryStageBtn.classList.add('hidden');
       }
-      document.getElementById('btn-restart-mode').textContent = opts.restartLabel;
+      document.getElementById('btn-restart-mode').textContent = opts.restartLabel || '🔄 다시 도전하기';
 
       // Missed Phonics Review (오답 노트)
-      const missedSection = document.getElementById('missed-section');
+      const missedSec = document.getElementById('missed-section');
       const missedList = document.getElementById('missed-list');
       missedList.innerHTML = '';
-
       if (state.missedMap.size > 0) {
-        missedSection.classList.remove('hidden');
+        missedSec.classList.remove('hidden');
         state.missedMap.forEach(item => {
-          const row = document.createElement('div');
-          row.className = 'bg-rose-50/70 rounded-2xl p-3 border border-rose-200 flex items-center justify-between gap-3';
-          row.innerHTML = `
+          const card = document.createElement('div');
+          card.className = 'bg-rose-50/70 rounded-2xl p-3 border border-rose-200 flex items-center justify-between gap-2';
+          card.innerHTML = `
             <div class="flex items-center gap-3">
-              <span class="font-en text-2xl font-black text-rose-700 min-w-[3.2rem] text-center bg-white rounded-xl py-1 px-2 border border-rose-200">${item.symbol}</span>
-              <div>
-                <div class="text-sm sm:text-base font-black text-slate-800">${item.sound}</div>
+              <span class="font-en text-2xl font-bold text-slate-900 bg-white px-3 py-1 rounded-xl border border-rose-200 shadow-sm">${item.symbol}</span>
+              <div class="text-left">
+                <div class="text-base font-black text-rose-700">${item.sound}</div>
                 <div class="text-xs font-bold text-slate-500">예: ${item.example}</div>
               </div>
             </div>
-            <button type="button" onclick="speakWord('${item.speak}')" class="px-3 py-2 rounded-xl bg-white hover:bg-rose-100 border border-rose-200 text-xs font-black text-rose-700 shrink-0 transition" title="발음 듣기">
-              🔊 듣기
-            </button>
+            <button type="button" class="px-3 py-2 rounded-xl bg-white hover:bg-rose-100 border border-rose-200 text-sm font-black text-rose-700 transition shrink-0">🔊 듣기</button>
           `;
-          missedList.appendChild(row);
+          card.querySelector('button').onclick = () => speakWord(item.speak);
+          missedList.appendChild(card);
         });
       } else {
-        missedSection.classList.add('hidden');
+        missedSec.classList.add('hidden');
       }
+
+      showScreen('screen-result');
+    }
+
+    function restartSameMode() {
+      startGame(state.mode);
     }
 
     /* =========================================================================
-       13. CLASSROOM TOP 10 LEADERBOARD (localStorage)
+       13. CLASSROOM LEADERBOARD (localStorage)
        ========================================================================= */
     function loadLeaderboard() {
       try {
         const raw = localStorage.getItem(LEADERBOARD_KEY);
-        if (!raw) return [];
-        const parsed = JSON.parse(raw);
+        const parsed = raw ? JSON.parse(raw) : [];
         return Array.isArray(parsed) ? parsed : [];
       } catch (e) {
         return [];
@@ -2148,9 +2854,9 @@
 
     function saveLeaderboard(entries) {
       try {
-        localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(entries));
+        localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(entries.slice(0, 10)));
       } catch (e) {
-        // Storage disabled in restricted iframe
+        // Ignore storage errors
       }
     }
 
@@ -2160,38 +2866,40 @@
       const name = input.value.trim() || '파닉스 도전자';
       const modeTag = state.mode === 'stage'
         ? (state.stage.clearedAll ? '스테이지 완주' : `스테이지 S${state.stage.index + 1}`)
-        : '1인 챌린지';
+        : state.mode === 'rain'
+          ? `소나기 LV.${state.rain.level}`
+          : '1인 챌린지';
 
       const entries = loadLeaderboard();
       entries.push({
         name,
         score: state.lastFinalScore,
-        grade: state.lastGradeLetter,
-        mode: modeTag,
+        grade: state.lastFinalGrade,
+        modeTag,
         date: new Date().toLocaleDateString('ko-KR')
       });
       entries.sort((a, b) => b.score - a.score);
-      const top10 = entries.slice(0, 10);
-      saveLeaderboard(top10);
+      saveLeaderboard(entries);
 
       state.scoreSaved = true;
+      input.disabled = true;
       document.getElementById('save-score-msg').classList.remove('hidden');
       renderMiniLeaderboard();
       playSound('correct');
     }
 
     function renderMiniLeaderboard() {
-      const el = document.getElementById('mini-leaderboard');
+      const wrap = document.getElementById('mini-leaderboard');
       const entries = loadLeaderboard().slice(0, 3);
       if (entries.length === 0) {
-        el.innerHTML = '<div class="text-slate-400 py-1">아직 등록된 기록이 없어요. 첫 1등에 도전해보세요!</div>';
+        wrap.innerHTML = '<div class="text-slate-400 text-center py-1">아직 기록이 없어요. 첫 1등에 도전하세요!</div>';
         return;
       }
       const medals = ['🥇', '🥈', '🥉'];
-      el.innerHTML = entries.map((e, i) => `
+      wrap.innerHTML = entries.map((e, i) => `
         <div class="flex items-center justify-between gap-2">
-          <span class="truncate font-bold">${medals[i]} ${escapeHtml(e.name)} <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-200/80 text-amber-900 font-black">${e.grade || 'A'}</span></span>
-          <span class="font-en font-black text-amber-700 shrink-0">${e.score.toLocaleString()}점</span>
+          <span class="truncate">${medals[i]} <strong>${escapeHTML(e.name)}</strong> <span class="text-[10px] text-amber-700">(${escapeHTML(e.modeTag || '1인')})</span></span>
+          <span class="font-en font-black text-amber-700 shrink-0">${e.score.toLocaleString()}</span>
         </div>
       `).join('');
     }
@@ -2202,25 +2910,26 @@
       hideResetConfirm();
 
       if (entries.length === 0) {
-        list.innerHTML = '<div class="text-center py-8 text-slate-400 font-bold text-sm">아직 등록된 교실 랭킹이 없습니다.<br/>게임을 플레이하고 첫 기록을 남겨보세요!</div>';
+        list.innerHTML = '<div class="text-center py-8 text-slate-400 font-bold">아직 등록된 기록이 없습니다.<br/>게임을 플레이하고 1등에 도전해 보세요!</div>';
       } else {
         const medals = ['🥇', '🥈', '🥉'];
         list.innerHTML = entries.map((e, i) => `
           <div class="flex items-center justify-between gap-2 p-3 rounded-2xl ${i < 3 ? 'bg-amber-50 border border-amber-200' : 'bg-slate-50 border border-slate-100'}">
             <div class="flex items-center gap-2.5 min-w-0">
-              <span class="font-en font-black text-base w-7 text-center shrink-0">${medals[i] || (i + 1)}</span>
+              <span class="font-en font-black text-lg w-7 text-center shrink-0">${medals[i] || (i + 1)}</span>
               <div class="min-w-0">
-                <div class="font-black text-sm text-slate-800 truncate flex items-center gap-1.5">
-                  <span>${escapeHtml(e.name)}</span>
-                  <span class="font-en text-[11px] px-1.5 py-0.5 rounded-md bg-indigo-100 text-indigo-800 font-black">${e.grade || 'A'}</span>
-                </div>
-                <div class="text-[11px] font-bold text-slate-400">${escapeHtml(e.mode || '1인 챌린지')} · ${e.date || ''}</div>
+                <div class="font-black text-slate-800 truncate">${escapeHTML(e.name)}</div>
+                <div class="text-[11px] font-bold text-slate-400">${escapeHTML(e.modeTag || '1인 챌린지')} · ${escapeHTML(e.date || '')}</div>
               </div>
             </div>
-            <div class="font-en font-black text-base text-amber-600 shrink-0">${e.score.toLocaleString()}점</div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="px-2 py-0.5 rounded-lg bg-indigo-100 text-indigo-700 font-en font-black text-xs">${escapeHTML(e.grade || 'A')}</span>
+              <span class="font-en font-black text-amber-600 text-lg">${e.score.toLocaleString()}</span>
+            </div>
           </div>
         `).join('');
       }
+
       document.getElementById('modal-leaderboard').classList.remove('hidden');
       playSound('tick');
     }
@@ -2246,19 +2955,21 @@
       playSound('tick');
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     /* =========================================================================
        14. KEYBOARD CONTROLS
        ========================================================================= */
-    function handleKeyDown(e) {
-      // Ignore keyboard shortcuts while typing name in input field
+    function handleKeydown(e) {
       if (document.activeElement && document.activeElement.tagName === 'INPUT') {
-        if (e.key === 'Enter' && !document.getElementById('save-score-box').classList.contains('hidden')) {
+        if (e.key === 'Enter' && state.screen === 'result') {
           savePlayerScore();
         }
         return;
@@ -2278,11 +2989,21 @@
           const btn = document.querySelectorAll('#stage-choices button')[idx];
           handleStageAnswer(idx, btn);
         }
+      } else if (state.screen === 'rain') {
+        const idx = ['1', '2', '3', '4'].indexOf(key);
+        if (idx !== -1) {
+          const btn = document.querySelectorAll('#rain-choices button')[idx];
+          handleRainAnswer(idx, btn);
+        } else if (key === ' ' || key === 'tab') {
+          e.preventDefault();
+          cycleRainTarget();
+        }
       } else if (state.screen === '2p') {
         const p1Idx = ['q', 'w', 'e', 'r'].indexOf(key);
         if (p1Idx !== -1) {
           const btn = document.querySelectorAll('#p1-choices button')[p1Idx];
           handle2PAnswer(1, p1Idx, btn);
+          return;
         }
         const p2Idx = ['u', 'i', 'o', 'p'].indexOf(key);
         if (p2Idx !== -1) {
@@ -2293,55 +3014,62 @@
     }
 
     /* =========================================================================
-       15. CONFETTI CELEBRATION EFFECT
+       15. CONFETTI CELEBRATION ENGINE
        ========================================================================= */
-    let confettiCanvas, confettiCtx;
+    let confettiCanvas = null;
+    let confettiCtx = null;
     let confettiParticles = [];
-    let confettiAnimId = null;
+    let confettiRaf = null;
 
-    function initConfettiCanvas() {
+    function setupConfettiCanvas() {
       confettiCanvas = document.getElementById('confetti-canvas');
       confettiCtx = confettiCanvas.getContext('2d');
-      resizeConfetti();
-      window.addEventListener('resize', resizeConfetti);
+      resizeConfettiCanvas();
     }
 
-    function resizeConfetti() {
+    function resizeConfettiCanvas() {
       if (!confettiCanvas) return;
       confettiCanvas.width = window.innerWidth;
       confettiCanvas.height = window.innerHeight;
     }
 
     function launchConfetti() {
-      stopConfetti();
-      const colors = ['#6366f1', '#3b82f6', '#10b981', '#f59e0b', '#f43f5e', '#a855f7'];
+      if (!confettiCanvas || !confettiCtx) return;
+      const colors = ['#3b82f6', '#f43f5e', '#f59e0b', '#10b981', '#8b5cf6', '#06b6d4'];
       confettiParticles = [];
-      for (let i = 0; i < 110; i++) {
+      for (let i = 0; i < 95; i++) {
         confettiParticles.push({
           x: Math.random() * confettiCanvas.width,
-          y: -20 - Math.random() * confettiCanvas.height * 0.4,
-          w: 7 + Math.random() * 6,
-          h: 10 + Math.random() * 6,
+          y: -20 - Math.random() * 180,
+          w: 7 + Math.random() * 7,
+          h: 4 + Math.random() * 6,
           vx: (Math.random() - 0.5) * 4,
           vy: 2.5 + Math.random() * 4.5,
           rot: Math.random() * Math.PI * 2,
-          vRot: (Math.random() - 0.5) * 0.2,
-          color: colors[Math.floor(Math.random() * colors.length)]
+          vrot: (Math.random() - 0.5) * 0.18,
+          color: colors[i % colors.length],
+          alpha: 1
         });
       }
+      if (confettiRaf) cancelAnimationFrame(confettiRaf);
       animateConfetti();
     }
 
     function animateConfetti() {
       confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-      let active = 0;
+      let alive = 0;
       for (const p of confettiParticles) {
         p.x += p.vx;
         p.y += p.vy;
-        p.rot += p.vRot;
-        if (p.y < confettiCanvas.height + 30) {
-          active++;
+        p.vy += 0.06;
+        p.rot += p.vrot;
+        if (p.y > confettiCanvas.height - 60) {
+          p.alpha = Math.max(0, p.alpha - 0.03);
+        }
+        if (p.alpha > 0 && p.y < confettiCanvas.height + 40) {
+          alive++;
           confettiCtx.save();
+          confettiCtx.globalAlpha = p.alpha;
           confettiCtx.translate(p.x, p.y);
           confettiCtx.rotate(p.rot);
           confettiCtx.fillStyle = p.color;
@@ -2349,22 +3077,12 @@
           confettiCtx.restore();
         }
       }
-      if (active > 0) {
-        confettiAnimId = requestAnimationFrame(animateConfetti);
+      if (alive > 0) {
+        confettiRaf = requestAnimationFrame(animateConfetti);
       } else {
-        stopConfetti();
-      }
-    }
-
-    function stopConfetti() {
-      if (confettiAnimId) {
-        cancelAnimationFrame(confettiAnimId);
-        confettiAnimId = null;
-      }
-      if (confettiCtx && confettiCanvas) {
         confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        confettiRaf = null;
       }
-      confettiParticles = [];
     }
 
     // Boot app
